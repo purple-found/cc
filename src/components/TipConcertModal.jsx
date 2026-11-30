@@ -14,7 +14,7 @@ export default function TipConcertModal({ isOpen, onClose, onSubmitTip }) {
     note: ''
   });
 
-  // ESC 키 닫기 이벤트 바인딩 (Gate 2)
+  // ESC 키 닫기 이벤트 바인딩
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {

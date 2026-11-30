@@ -60,7 +60,7 @@ export default function AdminCenter({
   const [gaMeasurementId, setGaMeasurementId] = useState(() => analyticsService.getMeasurementId() || '');
   const [gaFeedback, setGaFeedback] = useState(null);
 
-  // ESC 키로 관리자 모달 닫기 (Gate 2)
+  // ESC 키로 관리자 모달 닫기
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {

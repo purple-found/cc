@@ -76,7 +76,7 @@ export default function App() {
     }
   }, [theme]);
 
-  // 초기 데이터 로드 (Gate 3, Gate 6, KOPIS 실시간 자동 동기화)
+  // 초기 데이터 로드 (KOPIS 실시간 자동 동기화)
   const loadData = async () => {
     try {
       const c = storageService.getConcerts();

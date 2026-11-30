@@ -32,7 +32,4 @@ npm run dev
 
 # 프로덕션 빌드
 npm run build
-
-# 7-Gate 무결점 자동화 검증 스크립트 실행
-npm run test:qa
 ```

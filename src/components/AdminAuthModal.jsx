@@ -12,7 +12,7 @@ export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
     }
   }, [isOpen]);
 
-  // ESC 키 닫기 이벤트 (Gate 2)
+  // ESC 키 닫기 이벤트
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && isOpen) {

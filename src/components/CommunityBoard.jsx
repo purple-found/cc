@@ -84,7 +84,7 @@ export default function CommunityBoard({
     }
   }, [initialTargetConcert]);
 
-  // ESC 키로 상세 모달 / 글쓰기 모달 / 관리자 수정 모달 닫기 (Gate 2)
+  // ESC 키로 상세 모달 / 글쓰기 모달 / 관리자 수정 모달 닫기
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
