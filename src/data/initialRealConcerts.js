@@ -3,7 +3,7 @@
  * 대한민국 전역 773건 전수 적재
  * 복합 공연장 세부 홀 정보 (콘서트홀, IBK챔버홀, 리사이틀홀, 인춘아트홀 등) 100% 매핑
  * 4단계 자동 파이프라인(KOPIS 소개글 -> 공식 상세페이지 -> 포스터·소개전단 이미지 OCR -> 제목 매칭) 기반 실제 연주곡(Pieces) 적재 완료
- * 마지막 자동 갱신 일시: 2026-12-01 03:52:29 KST
+ * 마지막 자동 갱신 일시: 2026-12-02 03:49:28 KST
  */
 
 export const INITIAL_REAL_CONCERTS = [
@@ -9796,30 +9796,30 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "pieces": [
       "F. Schubert: Winterreise, D. 911",
-      "F. Schubert: Gute Nacht",
-      "F. Schubert: Die Wetterfahne",
-      "F. Schubert: Gefrorene Thranen",
-      "F. Schubert: Erstarrung",
-      "F. Schubert: Der Lindenbaum",
-      "F. Schubert: Wasserfluth",
-      "F. Schubert: Auf dem Flusse",
-      "F. Schubert: Ruckblick",
-      "F. Schubert: Irrlicht",
-      "F. Schubert: Rast",
-      "F. Schubert: Fruhlingstraum",
-      "F. Schubert: Einsamkeit",
-      "F. Schubert: Die Post",
-      "F. Schubert: Der greise Kopf",
-      "F. Schubert: Die Krahe",
-      "F. Schubert: Letzte Hoffnung",
-      "F. Schubert: Im Dorfe",
-      "F. Schubert: Der sturmische Morgen",
-      "F. Schubert: Tauschung",
-      "F. Schubert: Der Wegweiser",
-      "F. Schubert: Das Wirtshaus",
-      "F. Schubert: Muth",
-      "F. Schubert: Die Nebensonnen",
-      "F. Schubert: Der Leiermann"
+      "슈베르트: Gute Nacht",
+      "슈베르트: Die Wetterfahne",
+      "슈베르트: Gefrorene Thranen",
+      "슈베르트: Erstarrung",
+      "슈베르트: Der Lindenbaum",
+      "슈베르트: Wasserfluth",
+      "슈베르트: Auf dem Flusse",
+      "슈베르트: Ruckblick",
+      "슈베르트: Irrlicht",
+      "슈베르트: Rast",
+      "슈베르트: Fruhlingstraum",
+      "슈베르트: Einsamkeit",
+      "슈베르트: Die Post",
+      "슈베르트: Der greise Kopf",
+      "슈베르트: Die Krahe",
+      "슈베르트: Letzte Hoffnung",
+      "슈베르트: Im Dorfe",
+      "슈베르트: Der sturmische Morgen",
+      "슈베르트: Tauschung",
+      "슈베르트: Der Wegweiser",
+      "슈베르트: Das Wirtshaus",
+      "슈베르트: Muth",
+      "슈베르트: Die Nebensonnen",
+      "슈베르트: Der Leiermann"
     ],
     "price": "공식 예매처 참조",
     "ticketUrl": "https://search.naver.com/search.naver?query=%EC%8C%80%EB%A1%B1%EB%93%9C%EB%AC%B4%EC%A7%80%EB%81%84%20%EA%B3%B5%EC%8B%9D%20%EC%98%88%EB%A7%A4",
