@@ -72,15 +72,17 @@ export const storageService = {
           const initPieces = Array.isArray(init.pieces) ? init.pieces : [];
           const curPieces = Array.isArray(c.pieces) ? c.pieces : [];
           const isKopisItem = String(c.id || c.kopisId || '').startsWith('kopis-') || Boolean(c.kopisId);
+          const needsTicketUpdate = isKopisItem && init.ticketUrl && c.ticketUrl !== init.ticketUrl;
           const needsPiecesUpdate =
             (!arraysEqual(initPieces, curPieces) && (isKopisItem || initPieces.length > 0)) ||
             (Array.isArray(c.composers) && c.composers.includes('클래식 명작'));
-          if (needsHallUpdate || needsTypeUpdate || needsPiecesUpdate) {
+          if (needsHallUpdate || needsTypeUpdate || needsPiecesUpdate || needsTicketUpdate) {
             hasUpdate = true;
             return {
               ...c,
               hall: init.hall !== undefined ? init.hall : c.hall,
               venue: init.venue || c.venue,
+              ticketUrl: isKopisItem ? (init.ticketUrl || c.ticketUrl) : (c.ticketUrl || init.ticketUrl),
               performerType: init.performerType || c.performerType,
               composers: (init.composers || []).filter(comp => comp && comp !== '클래식 명작'),
               pieces: isKopisItem ? initPieces : (initPieces.length > 0 ? initPieces : curPieces),

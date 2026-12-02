@@ -1,11 +1,11 @@
 /**
  * monthly_cleanup_old_concerts.cjs
- * 매월 1일 새벽 2시 자동 실행: 1년 이상 지난 공연 데이터 자동 삭제 및 최적화 배치 스크립트
+ * 매월 1일 실행: 현재 달 1일 이전의 지난 달 과거 공연 데이터 자동 삭제 및 최적화 배치 스크립트
  * 
  * 기능:
- * 1. 실행 시점(KST) 기준 정확히 1년(365일) 이전의 종료된 과거 공연 전수 감지
- * 2. 1년 이상 경과된 공연 데이터를 안전하게 영구 삭제하여 DB 및 스토리지 비대화 방지
- * 3. src/data/initialRealConcerts.js 파일 자동 갱신 및 백업
+ * 1. 실행 시점(KST) 기준 현재 달 1일 이전의 종료된 과거 공연 전수 감지
+ * 2. 지난 달 이전 공연 데이터를 안전하게 영구 삭제하여 DB 및 스토리지 비대화 방지
+ * 3. src/data/initialRealConcerts.js 파일 자동 갱신
  * 4. scripts/monthly_cleanup_log.json 에 실행 이력 및 감사 로그 영구 기록
  */
 
@@ -77,7 +77,7 @@ function runMonthlyCleanup() {
   }
 
   console.log(`- 정리 전 총 공연 건수: ${totalBefore}건`);
-  console.log(`- 1년 이상 경과 삭제 대상: ${removed.length}건`);
+  console.log(`- 지난 달 이전 삭제 대상: ${removed.length}건`);
   console.log(`- 유지 보존 공연 건수: ${remaining.length}건`);
 
   if (removed.length > 0) {
@@ -86,7 +86,7 @@ function runMonthlyCleanup() {
     fs.writeFileSync(dataFilePath, fileContent, 'utf8');
     console.log(`✅ src/data/initialRealConcerts.js 파일 자동 갱신 완료 (${removed.length}건 영구 정리됨)`);
   } else {
-    console.log(`ℹ️ 1년 이상 경과한 정리 대상 공연이 없습니다. (현재 모든 공연 최신 상태 유지 중)`);
+    console.log(`ℹ️ 지난 달 이전 정리 대상 공연이 없습니다. (현재 모든 공연 최신 상태 유지 중)`);
   }
 
   // 2. 감사 로그 기록
@@ -119,7 +119,7 @@ function runMonthlyCleanup() {
   fs.writeFileSync(logFilePath, JSON.stringify(logHistory, null, 2), 'utf8');
   console.log(`📄 scripts/monthly_cleanup_log.json 감사 로그 업데이트 완료`);
 
-  if (removed.length > 0) {
+  if (removed.length > 0 && process.argv.includes('--auto-push')) {
     try {
       const { execSync } = require('child_process');
       const repoRoot = path.resolve(__dirname, '..');

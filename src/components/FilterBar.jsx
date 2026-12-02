@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Search, RotateCcw, LayoutGrid, List, CalendarDays, Filter } from 'lucide-react';
 import { analyticsService } from '../services/analyticsService.js';
+import { getRollingFilterDateOptions } from '../utils/seasonSchedule.js';
 
 export default function FilterBar({
   filters,
@@ -11,6 +12,7 @@ export default function FilterBar({
   filteredCount,
   concerts = [],
   shouldShowConcerts = true,
+  hasActiveCondition = false,
   onReset
 }) {
   // 1. 등록된 모든 공연장 전수 통합 및 단일 ㄱㄴㄷ(가나다) 순 완전 정렬
@@ -108,6 +110,8 @@ export default function FilterBar({
     { label: '프로코피예프', value: '프로코피예프' },
     { label: '쇼스타코비치', value: '쇼스타코비치' }
   ];
+
+  const dateOptions = useMemo(() => getRollingFilterDateOptions(), []);
 
   const [localSearch, setLocalSearch] = useState(filters.search || '');
 
@@ -292,14 +296,11 @@ export default function FilterBar({
               onChange={(e) => setFilters({ ...filters, dateRange: e.target.value, customDate: '' })}
               className="flex-1 px-3 py-2 rounded-lg bg-stone-50/70 dark:bg-hall-850 border border-stone-200 dark:border-hall-700 text-xs font-medium text-stone-800 dark:text-stone-200 focus:outline-none focus:border-stone-500 dark:focus:border-concert-400"
             >
-              <option value="all">전체 일정</option>
-              <option value="2026-11">2026년 11월</option>
-              <option value="2026-12">2026년 12월</option>
-              <option value="2027">2027년 전체</option>
-              <option value="2027-01">2027년 1월</option>
-              <option value="2027-02">2027년 2월</option>
-              <option value="2027-03">2027년 3월</option>
-              <option value="custom">날짜 직접 선택</option>
+              {dateOptions.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
             </select>
 
             {filters.dateRange === 'custom' && (
@@ -317,10 +318,12 @@ export default function FilterBar({
       {/* Filter result status counter */}
       <div className="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400 pt-1">
         <span>
-          {shouldShowConcerts ? (
+          {hasActiveCondition ? (
             <>
               검색 결과 <strong className="text-stone-900 dark:text-stone-100 font-semibold">{filteredCount}</strong>편
             </>
+          ) : shouldShowConcerts ? (
+            <span>전체 공연 일정을 열람하고 있습니다.</span>
           ) : (
             <span>공연장·편성·작곡가 또는 시기를 선택해 일정을 열람하세요.</span>
           )}

@@ -65,12 +65,22 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['광림아트센터'],
     name: '광림아트센터',
-    url: 'https://klarts.kr'
+    url: 'http://www.klarts.kr'
   },
   {
     keywords: ['반포심산아트홀'],
     name: '반포심산아트홀',
     url: 'https://seochocf.or.kr'
+  },
+  {
+    keywords: ['꿈의숲아트센터'],
+    name: '꿈의숲아트센터',
+    url: 'https://www.sejongpac.or.kr/dfac/main/main.do'
+  },
+  {
+    keywords: ['충무아트센터'],
+    name: '충무아트센터',
+    url: 'https://www.caci.or.kr'
   },
   {
     keywords: ['구로아트밸리'],
@@ -79,6 +89,16 @@ export const VENUE_OFFICIAL_URLS = [
   },
 
   // ───────────────────────── 경기 / 인천 권역 ─────────────────────────
+  {
+    keywords: ['과천시민회관'],
+    name: '과천시민회관',
+    url: 'https://www.gcart.or.kr'
+  },
+  {
+    keywords: ['구리아트홀'],
+    name: '구리아트홀',
+    url: 'https://www.guriart.or.kr'
+  },
   {
     keywords: ['부천아트센터', 'bucheon arts center', 'bac'],
     name: '부천아트센터',
@@ -147,6 +167,11 @@ export const VENUE_OFFICIAL_URLS = [
     url: 'https://www.daejeon.go.kr/djac'
   },
   {
+    keywords: ['대전시립연정국악원'],
+    name: '대전시립연정국악원',
+    url: 'https://www.daejeon.go.kr/kmusic/index.do'
+  },
+  {
     keywords: ['세종예술의전당'],
     name: '세종예술의전당',
     url: 'https://www.sjac.or.kr'
@@ -179,6 +204,11 @@ export const VENUE_OFFICIAL_URLS = [
     url: 'https://daeguartscenter.or.kr'
   },
   {
+    keywords: ['달서아트센터', '웃는얼굴아트센터'],
+    name: '달서아트센터',
+    url: 'https://www.dscf.or.kr'
+  },
+  {
     keywords: ['경주예술의전당'],
     name: '경주예술의전당',
     url: 'https://garts.kr'
@@ -203,7 +233,7 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['부산콘서트홀'],
     name: '부산콘서트홀',
-    url: 'https://www.busan.go.kr'
+    url: 'https://classicbusan.busan.go.kr'
   },
   {
     keywords: ['통영국제음악당'],
@@ -218,12 +248,12 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['f1963'],
     name: 'F1963',
-    url: 'http://www.f1963.org'
+    url: 'https://www.f1963.org/ko/'
   },
   {
     keywords: ['울산문화예술회관'],
     name: '울산문화예술회관',
-    url: 'https://ucac.ulsan.go.kr'
+    url: 'https://www.ulsan.go.kr/ucac/'
   },
   {
     keywords: ['3.15아트센터', '창원문화재단'],
@@ -233,7 +263,7 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['경상남도문화예술회관'],
     name: '경상남도문화예술회관',
-    url: 'https://www.gnart.or.kr'
+    url: 'https://artcenter.gyeongnam.go.kr'
   },
 
   // ───────────────────────── 광주 / 전라 권역 ─────────────────────────
@@ -277,7 +307,7 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['강릉아트센터'],
     name: '강릉아트센터',
-    url: 'https://www.gn.go.kr/gnart'
+    url: 'https://www.gn.go.kr/artscenter/index.do'
   },
   {
     keywords: ['춘천문화예술회관'],
@@ -297,37 +327,103 @@ export const VENUE_OFFICIAL_URLS = [
   {
     keywords: ['서귀포예술의전당'],
     name: '서귀포예술의전당',
-    url: 'https://culture.seogwipo.go.kr/sori'
+    url: 'https://culture.seogwipo.go.kr/artcenter/'
   }
 ];
 
+const INVALID_GENERIC_HOSTS = new Set([
+  'www.busan.go.kr',
+  'busan.go.kr',
+  'www.jincheon.go.kr',
+  'jincheon.go.kr'
+]);
+
 /**
- * 공연 객체 또는 공연장 이름을 바탕으로 해당 공연장의 공식 홈페이지 URL을 반환
+ * 개별 공연 예매 URL 정제 및 안전성 검증
+ * - HTML 엔티티(&amp; 등) 디코딩
+ * - http/https 프로토콜만 허용(XSS/프로토콜 인젝션 차단)
+ * - 검색 폴백(search.naver.com), KOPIS 내부 링크, 잘못된 시청/군청 루트 제외
+ * - 레거시 인터파크 HTTP 링크를 HTTPS 개별 공연 페이지로 정규화
+ */
+export function normalizeDirectTicketUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return '';
+
+  const decoded = rawUrl
+    .trim()
+    .replace(/&amp;/gi, '&')
+    .replace(/&#38;/g, '&');
+
+  if (!/^https?:\/\//i.test(decoded)) return '';
+
+  let parsed;
+  try {
+    parsed = new URL(decoded);
+  } catch {
+    return '';
+  }
+
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return '';
+  }
+
+  const host = parsed.hostname.toLowerCase();
+  if (host.includes('search.naver.com') || host.includes('kopis.or.kr')) {
+    return '';
+  }
+
+  if (
+    INVALID_GENERIC_HOSTS.has(host) &&
+    (parsed.pathname === '/' || parsed.pathname === '' || parsed.pathname === '/index.do' || parsed.pathname === '/home/intro.do')
+  ) {
+    return '';
+  }
+
+  // 레거시 인터파크 티켓 링크를 최신 HTTPS 개별 상품 페이지로 정규화
+  if (host === 'ticket.interpark.com') {
+    const goodsCode = parsed.searchParams.get('GoodsCode') || parsed.searchParams.get('goodsCode');
+    if (goodsCode && /^[A-Za-z0-9]+$/.test(goodsCode.trim())) {
+      return `https://tickets.interpark.com/goods/${goodsCode.trim()}`;
+    }
+  }
+
+  return parsed.toString();
+}
+
+/**
+ * 공연 객체 또는 공연장 이름을 바탕으로 개별 공연 예매 페이지(1순위) 또는 검증된 공식 홈페이지 URL 반환
  */
 export function getVenueOfficialUrl(concertOrVenue) {
   if (!concertOrVenue) return 'https://www.sac.or.kr';
 
   let venueName = '';
+  let concertTitle = '';
   let customTicketUrl = '';
 
   if (typeof concertOrVenue === 'string') {
     venueName = concertOrVenue;
   } else {
     venueName = concertOrVenue.venue || concertOrVenue.sourceHall || '';
+    concertTitle = concertOrVenue.title || '';
     customTicketUrl = concertOrVenue.ticketUrl || '';
+  }
+
+  // 1. 개별 공연 예매/상세 페이지 직결 URL이 유효하면 최우선 반환
+  const directUrl = normalizeDirectTicketUrl(customTicketUrl);
+  if (directUrl) {
+    return directUrl;
   }
 
   const vLower = venueName.toLowerCase();
 
-  // 1. 전국 지방 예술의전당 우선 정밀 판별 (서울 예술의전당 오연결 원천 방지)
+  // 2. 전국 지방 예술의전당 우선 정밀 판별 (서울 예술의전당 오연결 원천 방지)
   if (vLower.includes('군산') && vLower.includes('예술')) {
     return 'https://www.gunsan.go.kr/arts';
   }
   if (vLower.includes('서귀포') && vLower.includes('예술')) {
-    return 'https://culture.seogwipo.go.kr/sori';
+    return 'https://culture.seogwipo.go.kr/artcenter/';
   }
   if (vLower.includes('제천') && vLower.includes('예술')) {
-    return 'https://www.jecheon.go.kr/jcart';
+    return 'https://jcac.kr';
   }
   if (vLower.includes('의정부') && vLower.includes('예술')) {
     return 'https://www.uac.or.kr';
@@ -338,11 +434,8 @@ export function getVenueOfficialUrl(concertOrVenue) {
   if (vLower.includes('안산') && vLower.includes('예술')) {
     return 'https://www.ansanart.com';
   }
-  if (vLower.includes('진천') && vLower.includes('예술')) {
-    return 'https://www.jincheon.go.kr';
-  }
   if (vLower.includes('계룡') && vLower.includes('예술')) {
-    return 'https://www.gyeryong.go.kr/art';
+    return 'https://ac.gyeryong.go.kr';
   }
   if (vLower.includes('청주') && vLower.includes('예술')) {
     return 'https://www.cheongju.go.kr/ac/index.do';
@@ -369,7 +462,7 @@ export function getVenueOfficialUrl(concertOrVenue) {
     return 'https://arts.iksan.go.kr';
   }
 
-  // 2. 주요 공연장 테이블 매핑 (서울 예술의전당 제외 타 공연장 우선)
+  // 3. 주요 공연장 테이블 매핑 (서울 예술의전당 제외 타 공연장 우선)
   for (const item of VENUE_OFFICIAL_URLS) {
     if (item.name === '예술의전당') continue;
     for (const kw of item.keywords) {
@@ -379,7 +472,7 @@ export function getVenueOfficialUrl(concertOrVenue) {
     }
   }
 
-  // 3. 서울 예술의전당 판별 (순수 서울 예술의전당만 매칭)
+  // 4. 서울 예술의전당 판별 (순수 서울 예술의전당만 매칭)
   if (
     vLower.includes('예술의전당 [서울]') ||
     vLower.includes('예술의전당(서울)') ||
@@ -391,11 +484,9 @@ export function getVenueOfficialUrl(concertOrVenue) {
     return 'https://www.sac.or.kr';
   }
 
-  // 4. 만약 기존 ticketUrl이 인터파크나 특정 공식 예매처 등으로 직접 지정되어 있다면 사용
-  if (customTicketUrl && !customTicketUrl.includes('kopis.or.kr')) {
-    return customTicketUrl;
-  }
-
-  // 5. 기본 폴백: 포털 공식 예매 검색 연계
-  return `https://search.naver.com/search.naver?query=${encodeURIComponent(venueName + ' 공식 예매')}`;
+  // 5. 기본 폴백: 공연장 + 공연명을 결합한 포털 예매 검색 연계
+  const queryText = [venueName.trim(), concertTitle.trim(), '예매']
+    .filter(Boolean)
+    .join(' ');
+  return `https://search.naver.com/search.naver?query=${encodeURIComponent(queryText)}`;
 }

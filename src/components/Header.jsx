@@ -2,11 +2,18 @@ import React from 'react';
 import { Sun, Moon } from 'lucide-react';
 import BrandIcon from './BrandIcon';
 
-export default function Header({ activeTab, setActiveTab, theme, setTheme, onOpenTipModal, isAdminAuthenticated = false }) {
+export default function Header({ activeTab, setActiveTab, theme, setTheme, isAdminAuthenticated = false }) {
   const toggleTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(nextTheme);
   };
+
+  const navItems = [
+    { id: 'concerts', label: '공연 일정' },
+    { id: 'community', label: '커뮤니티' },
+    { id: 'tip', label: '공연 제보' },
+    { id: 'inquiry', label: '문의' }
+  ];
 
   return (
     <header className="sticky top-0 z-40 backdrop-blur-md bg-[#fbf9f5]/95 dark:bg-hall-950/95 border-b border-stone-200/80 dark:border-hall-800 transition-colors duration-200">
@@ -34,27 +41,19 @@ export default function Header({ activeTab, setActiveTab, theme, setTheme, onOpe
 
             {/* Editorial Navigation Links */}
             <nav className="hidden md:flex items-center gap-6 pl-4 border-l border-stone-200 dark:border-hall-800">
-              <button
-                onClick={() => setActiveTab('concerts')}
-                className={`py-1 text-sm transition-colors shrink-0 cursor-pointer border-b-2 ${
-                  activeTab === 'concerts'
-                    ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-50 font-semibold'
-                    : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 font-medium'
-                }`}
-              >
-                공연 일정
-              </button>
-
-              <button
-                onClick={() => setActiveTab('community')}
-                className={`py-1 text-sm transition-colors shrink-0 cursor-pointer border-b-2 ${
-                  activeTab === 'community'
-                    ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-50 font-semibold'
-                    : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 font-medium'
-                }`}
-              >
-                커뮤니티
-              </button>
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => setActiveTab(item.id)}
+                  className={`py-1 text-sm transition-colors shrink-0 cursor-pointer border-b-2 ${
+                    activeTab === item.id
+                      ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-50 font-semibold'
+                      : 'border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 font-medium'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
 
               {isAdminAuthenticated && (
                 <button
@@ -74,14 +73,6 @@ export default function Header({ activeTab, setActiveTab, theme, setTheme, onOpe
           {/* Right Action buttons */}
           <div className="flex items-center gap-2">
             <button
-              onClick={onOpenTipModal}
-              className="text-xs font-medium px-3.5 py-2 rounded-md bg-white dark:bg-hall-900 border border-stone-300/90 dark:border-hall-700 text-stone-700 dark:text-stone-300 hover:border-stone-800 dark:hover:border-stone-500 hover:text-stone-900 dark:hover:text-stone-100 transition-colors shrink-0 cursor-pointer"
-              title="서비스 이용 문의나 누락된 공연 정보를 전달합니다"
-            >
-              문의 및 공연 제보
-            </button>
-
-            <button
               onClick={toggleTheme}
               className="p-2 rounded-md border border-stone-200 dark:border-hall-800 bg-white dark:bg-hall-900 text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 hover:border-stone-400 dark:hover:border-hall-700 transition-colors shrink-0 cursor-pointer"
               aria-label="화면 모드 전환"
@@ -98,26 +89,19 @@ export default function Header({ activeTab, setActiveTab, theme, setTheme, onOpe
 
         {/* Mobile Navigation bar */}
         <div className="flex md:hidden items-center gap-6 py-2 border-t border-stone-200/70 dark:border-hall-800 overflow-x-auto">
-          <button
-            onClick={() => setActiveTab('concerts')}
-            className={`py-1 text-xs shrink-0 border-b-2 ${
-              activeTab === 'concerts'
-                ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-100 font-semibold'
-                : 'border-transparent text-stone-500 dark:text-stone-400 font-medium'
-            }`}
-          >
-            공연 일정
-          </button>
-          <button
-            onClick={() => setActiveTab('community')}
-            className={`py-1 text-xs shrink-0 border-b-2 ${
-              activeTab === 'community'
-                ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-100 font-semibold'
-                : 'border-transparent text-stone-500 dark:text-stone-400 font-medium'
-            }`}
-          >
-            커뮤니티
-          </button>
+          {navItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => setActiveTab(item.id)}
+              className={`py-1 text-xs shrink-0 border-b-2 ${
+                activeTab === item.id
+                  ? 'border-stone-900 dark:border-concert-300 text-stone-900 dark:text-stone-100 font-semibold'
+                  : 'border-transparent text-stone-500 dark:text-stone-400 font-medium'
+              }`}
+            >
+              {item.label}
+            </button>
+          ))}
           {isAdminAuthenticated && (
             <button
               onClick={() => setActiveTab('admin')}

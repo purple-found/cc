@@ -4,7 +4,7 @@ import FilterBar from './components/FilterBar';
 import ConcertCard from './components/ConcertCard';
 import ConcertCompactList from './components/ConcertCompactList';
 import ConcertCalendar from './components/ConcertCalendar';
-import TipConcertModal from './components/TipConcertModal';
+import TipInquiryPage from './components/TipInquiryPage';
 import InitialDiscoveryGuide from './components/InitialDiscoveryGuide';
 import CommunityBoard from './components/CommunityBoard';
 import AdminCenter from './components/AdminCenter';
@@ -60,7 +60,6 @@ export default function App() {
 
   // Modal & Target states
   const [reviewTargetConcert, setReviewTargetConcert] = useState(null);
-  const [isTipModalOpen, setIsTipModalOpen] = useState(false);
   const [isAdminAuthModalOpen, setIsAdminAuthModalOpen] = useState(false);
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(false);
 
@@ -134,6 +133,8 @@ export default function App() {
     const tabTitles = {
       concerts: '클래식 공연 탐색 | CLASSICALENDER',
       community: '클래식 커뮤니티 | CLASSICALENDER',
+      tip: '공연 제보 | CLASSICALENDER',
+      inquiry: '문의 | CLASSICALENDER',
       admin: '관리자 센터 | CLASSICALENDER'
     };
     analyticsService.trackPageView(`/${activeTab}`, tabTitles[activeTab] || 'CLASSICALENDER');
@@ -382,7 +383,6 @@ export default function App() {
         setActiveTab={setActiveTab}
         theme={theme}
         setTheme={setTheme}
-        onOpenTipModal={() => setIsTipModalOpen(true)}
         isAdminAuthenticated={isAdminAuthenticated}
       />
 
@@ -432,13 +432,13 @@ export default function App() {
               filteredCount={filteredConcerts.length}
               concerts={concerts}
               shouldShowConcerts={shouldShowConcerts}
+              hasActiveCondition={hasActiveCondition}
               onReset={() => setShowAllConcerts(false)}
             />
 
             {/* View Mode: Initial Discovery Guide vs Cards vs Compact vs Calendar */}
             {!shouldShowConcerts ? (
               <InitialDiscoveryGuide
-                totalCount={concerts.length}
                 onSelectVenue={(venue) => setFilters((prev) => ({ ...prev, venue }))}
                 onSelectComposer={(composer) => setFilters((prev) => ({ ...prev, composer }))}
                 onSelectDateRange={(dateRange) => setFilters((prev) => ({ ...prev, dateRange }))}
@@ -514,7 +514,16 @@ export default function App() {
           />
         )}
 
-        {/* Tab 3: Admin & Crawler Monitor */}
+        {/* Tab 3: Concert Tip & General Inquiry */}
+        {(activeTab === 'tip' || activeTab === 'inquiry') && (
+          <TipInquiryPage
+            mode={activeTab}
+            onSubmitTip={handleSubmitTip}
+            onBackToConcerts={() => setActiveTab('concerts')}
+          />
+        )}
+
+        {/* Tab 4: Admin & Crawler Monitor */}
         {activeTab === 'admin' && (
           isAdminAuthenticated ? (
             <AdminCenter
@@ -568,13 +577,6 @@ export default function App() {
           )
         )}
       </main>
-
-      {/* General User Tip Modal */}
-      <TipConcertModal
-        isOpen={isTipModalOpen}
-        onClose={() => setIsTipModalOpen(false)}
-        onSubmitTip={handleSubmitTip}
-      />
 
       {/* Admin Authentication Modal */}
       <AdminAuthModal

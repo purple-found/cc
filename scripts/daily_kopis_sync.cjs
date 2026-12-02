@@ -1833,6 +1833,40 @@ function syncComposersFromPieces(concert) {
   }
 }
 
+const OFFICIAL_HALL_DETAIL_HOSTS = [
+  'sac.or.kr',
+  'lotteconcerthall.com',
+  'classicbusan.busan.go.kr',
+  'sejongpac.or.kr',
+  'bac.or.kr',
+  'kumhoarthall.com',
+  'bscc.or.kr',
+  'artgy.or.kr',
+  'ntok.go.kr',
+  'aci.or.kr',
+  'daeguconcerthouse.or.kr',
+  'timf.org'
+];
+
+function selectBestTicketUrl(concert, detail = {}) {
+  const candidates = [
+    ...(Array.isArray(detail.relateUrls) ? detail.relateUrls : []),
+    detail.relateUrl,
+    concert.ticketUrl
+  ]
+    .filter(u => typeof u === 'string' && u.trim())
+    .map(u => decodeHtmlAndUnicode(u.trim()))
+    .filter(u => /^https?:\/\//i.test(u) && !u.includes('search.naver.com') && !u.includes('kopis.or.kr'));
+
+  if (candidates.length === 0) return '';
+
+  const hallDirect = candidates.find(u => {
+    const low = u.toLowerCase();
+    return OFFICIAL_HALL_DETAIL_HOSTS.some(h => low.includes(h));
+  });
+  return hallDirect || candidates[0];
+}
+
 async function main() {
   const startTime = formatKSTNow();
   console.log(`[${startTime}] KOPIS 새벽 3시 정기 자동 동기화 배치 시작...`);
@@ -2068,6 +2102,15 @@ async function main() {
     if (c.source && c.source.includes('KOPIS')) {
       c.source = 'KOPIS 전산망 공식 수집';
     }
+    if (c.ticketUrl && (c.ticketUrl.includes('&amp;') || c.ticketUrl.includes('&#38;'))) {
+      c.ticketUrl = decodeHtmlAndUnicode(c.ticketUrl);
+    }
+    if (!c.ticketUrl || c.ticketUrl.includes('search.naver.com') || c.ticketUrl.includes('kopis.or.kr')) {
+      const bestUrl = selectBestTicketUrl(c, d);
+      if (bestUrl) {
+        c.ticketUrl = bestUrl;
+      }
+    }
     if (Array.isArray(c.composers)) {
       c.composers = c.composers.filter(comp => comp && comp !== '클래식 명작');
     }
@@ -2116,8 +2159,11 @@ async function main() {
         const timeMatch = d.dtguidance.match(/(\d{1,2}:\d{2})/);
         if (timeMatch) c.time = timeMatch[1];
       }
-      if (d.relateUrl && (!c.ticketUrl || c.ticketUrl.includes('search.naver.com'))) {
-        c.ticketUrl = decodeHtmlAndUnicode(d.relateUrl);
+      if (d.relateUrl || (d.relateUrls && d.relateUrls.length > 0)) {
+        const bestUrl = selectBestTicketUrl(c, d);
+        if (bestUrl && (!c.ticketUrl || c.ticketUrl.includes('search.naver.com') || c.ticketUrl.includes('kopis.or.kr'))) {
+          c.ticketUrl = bestUrl;
+        }
       }
       if (d.sty && d.sty.length > 15) {
         c.description = d.sty;

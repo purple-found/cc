@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { ArrowRight } from 'lucide-react';
+import { getRollingSeasonQuickDates } from '../utils/seasonSchedule.js';
 
 export default function InitialDiscoveryGuide({
-  totalCount = 0,
   onSelectVenue,
   onSelectComposer,
   onSelectDateRange,
@@ -26,11 +26,7 @@ export default function InitialDiscoveryGuide({
     { label: '라흐마니노프', sub: 'S. Rachmaninoff', value: '라흐마니노프' }
   ];
 
-  const quickDates = [
-    { label: '2026년 11월', sub: '해외 명문 악단 내한', value: '2026-11' },
-    { label: '2026년 12월', sub: '송년 · 제야 음악회', value: '2026-12' },
-    { label: '2027년 시즌', sub: '신년 · 상반기 일정', value: '2027' }
-  ];
+  const quickDates = useMemo(() => getRollingSeasonQuickDates(), []);
 
   return (
     <div className="bg-white dark:bg-hall-900 rounded-xl border border-stone-200/90 dark:border-hall-800 overflow-hidden transition-colors">
@@ -50,7 +46,7 @@ export default function InitialDiscoveryGuide({
           onClick={onShowAll}
           className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-hall-800 dark:hover:bg-hall-700 text-stone-50 dark:text-stone-100 text-xs font-medium transition-colors shrink-0 cursor-pointer"
         >
-          <span>전체 공연 일정 열람 ({totalCount.toLocaleString()}편)</span>
+          <span>전체 공연 일정 열람</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

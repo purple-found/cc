@@ -325,6 +325,11 @@ export default function AdminCenter({
                 관리자 전용 권한
               </span>
 
+              {/* 관리자 전용 전체 공연 개수 요약 배지 */}
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-concert-50 dark:bg-hall-800 text-concert-700 dark:text-concert-300 border border-concert-200/80 dark:border-hall-700 shrink-0">
+                전체 등록 공연 {concerts.length.toLocaleString()}편
+              </span>
+
               {/* 2. 관리자 모드 나가기 버튼 (뱃지와 동일한 컴팩트 타원 규격) */}
               {onLogout && (
                 <button
@@ -437,7 +442,7 @@ export default function AdminCenter({
 
         {tips.length === 0 ? (
           <div className="p-8 text-center bg-stone-50 dark:bg-hall-850 rounded-2xl border border-stone-200/60 dark:border-hall-800 text-xs text-stone-500 dark:text-stone-400">
-            현재 대기 중인 문의 또는 공연 제보가 없습니다. 이용자가 상단 [문의 및 공연 제보]를 통해 접수한 내역이 여기에 표시됩니다.
+            현재 대기 중인 문의 또는 공연 제보가 없습니다. 이용자가 상단 [공연 제보] 및 [문의] 메뉴를 통해 접수한 내역이 여기에 표시됩니다.
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

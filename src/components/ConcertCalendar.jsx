@@ -2,6 +2,7 @@ import React, { useState, useMemo, memo } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Music, ExternalLink, ChevronDown, ChevronUp, Ticket } from 'lucide-react';
 import { formatKoreanDate, extractVenueAndHall } from '../utils/parser';
 import { getVenueOfficialUrl } from '../utils/venueUrls';
+import { analyticsService } from '../services/analyticsService.js';
 
 /**
  * 공연장 및 세부홀 규모(좌석수 및 위상) 정밀 차등 점수
@@ -486,6 +487,7 @@ function ConcertCalendar({ concerts }) {
                         href={getVenueOfficialUrl(c)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        onClick={() => analyticsService.trackTicketClick(c, getVenueOfficialUrl(c))}
                         className="px-2.5 py-1.5 rounded-md bg-stone-900 hover:bg-stone-800 dark:bg-hall-800 dark:hover:bg-hall-700 text-stone-50 dark:text-stone-100 text-[11px] font-medium transition-colors flex items-center gap-1 shrink-0"
                         title="공식 예매처 바로가기"
                       >
