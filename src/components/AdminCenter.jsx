@@ -19,7 +19,7 @@ import {
   Activity,
   Search
 } from 'lucide-react';
-import { formatKoreanDate } from '../utils/parser.js';
+import { formatKoreanDate, maskIpAddress } from '../utils/parser.js';
 import { kopisCrawlerService } from '../services/kopisCrawlerService.js';
 import { analyticsService } from '../services/analyticsService.js';
 
@@ -47,6 +47,7 @@ export default function AdminCenter({
   const [isSyncingKopis, setIsSyncingKopis] = useState(false);
   const [syncProgressText, setSyncProgressText] = useState('');
   const [syncResult, setSyncResult] = useState(null);
+  const [sessionKopisKey, setSessionKopisKey] = useState(() => kopisCrawlerService.getServiceKey() || '');
 
   // 등록 공연 검색 및 가상 페이지네이션 상태 (2,000+건 DOM 렌더링 최적화)
   const [adminConcertQuery, setAdminConcertQuery] = useState('');
@@ -141,6 +142,7 @@ export default function AdminCenter({
     setSyncProgressText('[1/4단계] KOPIS 공식 전산망 및 10대 공연장 일정 조회 시작...');
     try {
       const res = await kopisCrawlerService.crawlKopisConcerts({
+        serviceKey: sessionKopisKey,
         onProgress: (p) => {
           if (p && p.stage) setSyncProgressText(p.stage);
         }
@@ -347,6 +349,18 @@ export default function AdminCenter({
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
+            <input
+              type="password"
+              value={sessionKopisKey}
+              onChange={(e) => {
+                setSessionKopisKey(e.target.value);
+                kopisCrawlerService.setSessionServiceKey(e.target.value);
+              }}
+              placeholder="세션용 KOPIS API 키 (선택)"
+              autoComplete="off"
+              className="px-3 py-2 rounded-xl bg-stone-50 dark:bg-hall-850 border border-stone-200 dark:border-hall-700 text-xs text-stone-800 dark:text-stone-200 w-44 focus:outline-none focus:ring-1 focus:ring-concert-500"
+              title="브라우저 번들에 키를 노출하지 않기 위해 관리자 세션 동안만 사용됩니다"
+            />
             <button
               onClick={handleSyncKopis}
               disabled={isSyncingKopis}
@@ -771,7 +785,7 @@ export default function AdminCenter({
                 {blockedIps.map((item) => (
                   <tr key={item.ip} className="hover:bg-stone-50/80 dark:hover:bg-hall-850/50">
                     <td className="py-3 px-3 font-mono font-bold text-red-600 dark:text-red-400">
-                      {item.ip}
+                      {maskIpAddress(item.ip)}
                     </td>
                     <td className="py-3 px-3 text-stone-700 dark:text-stone-300">
                       {item.reason}

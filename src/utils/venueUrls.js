@@ -490,3 +490,28 @@ export function getVenueOfficialUrl(concertOrVenue) {
     .join(' ');
   return `https://search.naver.com/search.naver?query=${encodeURIComponent(queryText)}`;
 }
+
+/**
+ * 예매처/공연장 URL을 사용자 친화적 라벨로 변환
+ */
+export function getTicketProviderLabel(url) {
+  if (!url || typeof url !== 'string') return '공식 예매처';
+  const low = url.toLowerCase();
+  if (low.includes('interpark.com') || low.includes('nol.yanolja.com')) return 'NOL 티켓 · 인터파크';
+  if (low.includes('classicbusan.busan.go.kr')) return '부산콘서트홀 공식';
+  if (low.includes('sac.or.kr')) return '예술의전당 공식';
+  if (low.includes('lotteconcerthall.com')) return '롯데콘서트홀 공식';
+  if (low.includes('sejongpac.or.kr')) return '세종문화회관 공식';
+  if (low.includes('bac.or.kr')) return '부천아트센터 공식';
+  if (low.includes('aci.or.kr')) return '아트센터인천 공식';
+  if (low.includes('kumhoarthall.com')) return '금호아트홀 공식';
+  if (low.includes('ticketlink.co.kr')) return '티켓링크';
+  if (low.includes('yes24.com')) return '예스24 티켓';
+  if (low.includes('booking.naver.com')) return '네이버 예약';
+  if (low.includes('ticket.melon.com')) return '멜론티켓';
+  if (low.includes('bscc.or.kr')) return '부산문화회관 공식';
+  if (low.includes('daeguconcerthouse.or.kr')) return '대구콘서트하우스 공식';
+  if (low.includes('timf.org')) return '통영국제음악당 공식';
+  if (low.includes('search.naver.com')) return '예매처 검색';
+  return '공식 예매처';
+}

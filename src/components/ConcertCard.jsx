@@ -1,5 +1,5 @@
 import React, { useState, memo } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, Heart, MessageSquare } from 'lucide-react';
 import { getDisplayStatus, isPastConcert, extractVenueAndHall } from '../utils/parser.js';
 import { getVenueOfficialUrl } from '../utils/venueUrls.js';
 import { analyticsService } from '../services/analyticsService.js';
@@ -24,7 +24,7 @@ function formatComposerBadge(comp) {
   return parts[parts.length - 1];
 }
 
-function ConcertCard({ concert }) {
+function ConcertCard({ concert, isFavorite = false, reviewCount = 0, onSelectConcert, onToggleFavorite }) {
   const [isExpanded, setIsExpanded] = useState(false);
   const isPast = isPastConcert(concert.date, concert.time);
   const displayStatus = getDisplayStatus(concert);
@@ -87,6 +87,24 @@ function ConcertCard({ concert }) {
                 지난 공연
               </span>
             )}
+            {onToggleFavorite && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onToggleFavorite(concert.id);
+                }}
+                className={`p-1 rounded-md transition-colors cursor-pointer ${
+                  isFavorite
+                    ? 'text-rose-500 bg-rose-50 dark:bg-rose-950/50'
+                    : 'text-stone-300 dark:text-stone-600 hover:text-rose-400'
+                }`}
+                aria-label={isFavorite ? '찜 해제' : '공연 찜하기'}
+                title={isFavorite ? '찜 해제' : '공연 찜하기'}
+              >
+                <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+              </button>
+            )}
           </div>
         </div>
 
@@ -110,7 +128,12 @@ function ConcertCard({ concert }) {
       <div className="space-y-3.5 flex-1 flex flex-col justify-between">
         <div>
           {/* Title */}
-          <h3 className="font-serif font-bold text-[15px] md:text-base text-stone-900 dark:text-stone-50 leading-snug tracking-tight">
+          <h3
+            onClick={() => onSelectConcert && onSelectConcert(concert)}
+            className={`font-serif font-bold text-[15px] md:text-base text-stone-900 dark:text-stone-50 leading-snug tracking-tight ${
+              onSelectConcert ? 'cursor-pointer hover:text-concert-700 dark:hover:text-concert-300 transition-colors' : ''
+            }`}
+          >
             {(() => {
               const safeTitle = concert.title || '클래식 연주회';
               const dashIdx = safeTitle.indexOf(' - ');
@@ -217,13 +240,29 @@ function ConcertCard({ concert }) {
         </div>
 
         {/* Action Button */}
-        <div className="pt-3 border-t border-stone-100 dark:border-hall-800">
+        <div className="pt-3 border-t border-stone-100 dark:border-hall-800 flex items-center gap-2">
+          {onSelectConcert && (
+            <button
+              type="button"
+              onClick={() => onSelectConcert(concert)}
+              className="py-2 px-3 rounded-lg border border-stone-200 dark:border-hall-700 bg-white dark:bg-hall-850 hover:bg-stone-50 dark:hover:bg-hall-800 text-stone-700 dark:text-stone-200 text-xs font-medium transition-colors flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+              title="포스터 · 상세 안내 · 캘린더 저장 · 후기"
+            >
+              <span>상세</span>
+              {reviewCount > 0 && (
+                <span className="inline-flex items-center gap-0.5 text-[10px] text-concert-600 dark:text-concert-300 font-semibold">
+                  <MessageSquare className="w-3 h-3" />
+                  {reviewCount}
+                </span>
+              )}
+            </button>
+          )}
           <a
             href={officialUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => analyticsService.trackTicketClick(concert, officialUrl)}
-            className="w-full py-2 px-3.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-hall-800 dark:hover:bg-hall-700 text-stone-50 dark:text-stone-100 text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
+            className="flex-1 py-2 px-3.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-hall-800 dark:hover:bg-hall-700 text-stone-50 dark:text-stone-100 text-xs font-medium transition-colors flex items-center justify-center gap-1.5"
             title="공연장 공식 홈페이지 / 예매처 바로가기"
           >
             <span>예매 및 상세정보</span>

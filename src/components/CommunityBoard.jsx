@@ -22,10 +22,11 @@ import {
   Trash2,
   Ban
 } from 'lucide-react';
-import { formatKSTDateTime } from '../utils/parser.js';
+import { formatKSTDateTime, maskIpAddress, sanitizeText } from '../utils/parser.js';
 import { ipService } from '../services/ipService.js';
 import { storageService } from '../services/storageService.js';
 import { matchesBilingualConcert } from '../utils/bilingualSearch.js';
+import { isRemoteBackendEnabled } from '../services/backendClient.js';
 
 export default function CommunityBoard({
   posts,
@@ -35,6 +36,7 @@ export default function CommunityBoard({
   onToggleLike,
   onViewPost,
   initialTargetConcert,
+  onConsumeTargetConcert,
   isAdmin = false,
   blockedIps = [],
   onUpdatePost,
@@ -72,17 +74,18 @@ export default function CommunityBoard({
     content: ''
   });
 
-  // initialTargetConcert가 있으면 글쓰기 모달을 열고 해당 공연 세팅
+  // initialTargetConcert가 있으면 글쓰기 모달을 열고 해당 공연을 관람 후기로 자동 세팅
   useEffect(() => {
     if (initialTargetConcert) {
       setFormData((prev) => ({
         ...prev,
-        category: '클래식 수다',
+        category: '관람 후기',
         concertId: initialTargetConcert.id
       }));
       setIsWriteModalOpen(true);
+      if (onConsumeTargetConcert) onConsumeTargetConcert();
     }
-  }, [initialTargetConcert]);
+  }, [initialTargetConcert, onConsumeTargetConcert]);
 
   // ESC 키로 상세 모달 / 글쓰기 모달 / 관리자 수정 모달 닫기
   useEffect(() => {
@@ -177,13 +180,13 @@ export default function CommunityBoard({
     const linkedConcert = concerts.find((c) => c.id === formData.concertId);
 
     onAddPost({
-      title: formData.title.trim(),
+      title: sanitizeText(formData.title).slice(0, 150),
       category: formData.category,
       concertId: formData.concertId || null,
       concertTitle: linkedConcert ? linkedConcert.title : null,
       rating: formData.category === '관람 후기' ? Number(formData.rating) : null,
-      author: formData.author.trim() || '클래식 메이트',
-      content: formData.content.trim(),
+      author: sanitizeText(formData.author).slice(0, 40) || '클래식 메이트',
+      content: sanitizeText(formData.content).slice(0, 4000),
       ip: clientIp
     });
 
@@ -218,8 +221,8 @@ export default function CommunityBoard({
 
     const newComment = {
       id: `c-${Date.now()}`,
-      author: commentInput.author.trim() || '클래식 청중',
-      content: commentInput.content.trim(),
+      author: sanitizeText(commentInput.author).slice(0, 40) || '클래식 청중',
+      content: sanitizeText(commentInput.content).slice(0, 1000),
       ip: clientIp,
       createdAt: formatKSTDateTime(new Date())
     };
@@ -313,6 +316,12 @@ export default function CommunityBoard({
               <strong>관리자 모드 활성화됨</strong> — 각 게시글 및 댓글에서 바로 수정·삭제·IP 차단 조치를 진행하실 수 있습니다.
             </span>
           </div>
+        </div>
+      )}
+
+      {!isRemoteBackendEnabled() && (
+        <div className="px-4 py-2.5 rounded-xl bg-stone-50 dark:bg-hall-900 border border-stone-200/80 dark:border-hall-800 text-[11px] text-stone-500 dark:text-stone-400">
+          현재 브라우저 로컬 저장 모드로 동작 중입니다. 서버 DB(Supabase) 환경변수가 연결되면 모든 방문자와 실시간으로 게시글이 공유됩니다.
         </div>
       )}
 
@@ -564,7 +573,7 @@ export default function CommunityBoard({
                         onClick={(e) => e.stopPropagation()}
                       >
                         <span className="px-2 py-0.5 rounded font-mono text-[10px] bg-stone-100 dark:bg-hall-800 text-stone-600 dark:text-stone-300">
-                          IP: {post.ip || '기록 없음'}
+                          IP: {maskIpAddress(post.ip)}
                         </span>
                         <button
                           type="button"
@@ -706,7 +715,7 @@ export default function CommunityBoard({
                     <span>{activePost.createdAt}</span>
                     {isAdmin && (
                       <span className="px-2 py-0.5 rounded font-mono text-[10px] bg-stone-100 dark:bg-hall-800 text-stone-600 dark:text-stone-300">
-                        IP: {activePost.ip || '기록 없음'}
+                        IP: {maskIpAddress(activePost.ip)}
                       </span>
                     )}
                   </div>
@@ -824,7 +833,7 @@ export default function CommunityBoard({
                           <span className="text-[10px] text-stone-400">{comm.createdAt}</span>
                           {isAdmin && (
                             <span className="px-1.5 py-0.5 rounded font-mono text-[10px] bg-stone-200/80 dark:bg-hall-800 text-stone-600 dark:text-stone-300">
-                              IP: {comm.ip || '기록 없음'}
+                              IP: {maskIpAddress(comm.ip)}
                             </span>
                           )}
                         </div>

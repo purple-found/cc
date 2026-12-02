@@ -6,20 +6,44 @@ import { getVenueOfficialUrl } from '../utils/venueUrls.js';
  * kopisCrawlerService.js
  * 
  * 공연예술통합전산망(KOPIS) 공식 전산망 실시간 크롤링 및 수집 엔진
- * - 정부 공인 인증키 기본 탑재: cdafc9fb4b1f4286a7e5dc59cb370c86
+ * - 보안 원칙: KOPIS 서비스 키를 프론트엔드 번들에 하드코딩하지 않음
+ *   (세션 스토리지 또는 빌드 환경변수 VITE_KOPIS_API_KEY 사용)
  * - 수집 장르: CCCA (서양음악 / 클래식 / 오케스트라 / 오페라)
- * - 수집 범위: 오늘(또는 2026.10.01)부터 미래 3개월간 100% 실존 공식 공연
  * - 브라우저 프록시 및 Node.js 직접 통신 양방향 내결함성 지원
  */
 
-const KOPIS_DEFAULT_KEY = 'cdafc9fb4b1f4286a7e5dc59cb370c86';
+const KOPIS_SESSION_KEY = 'classicalender_admin_kopis_key';
 
 export const kopisCrawlerService = {
   /**
-   * KOPIS 인증키 반환
+   * 세션 또는 환경변수에서 KOPIS 인증키 안전 조회 (평문 하드코딩 제거)
    */
   getServiceKey() {
-    return KOPIS_DEFAULT_KEY;
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        const sessionKey = sessionStorage.getItem(KOPIS_SESSION_KEY);
+        if (sessionKey && sessionKey.trim()) {
+          return sessionKey.trim();
+        }
+      }
+    } catch {}
+    try {
+      const envKey = import.meta && import.meta.env && import.meta.env.VITE_KOPIS_API_KEY;
+      if (envKey && envKey.trim()) {
+        return envKey.trim();
+      }
+    } catch {}
+    return '';
+  },
+
+  setSessionServiceKey(key) {
+    try {
+      if (typeof sessionStorage !== 'undefined') {
+        const clean = String(key || '').trim();
+        if (clean) sessionStorage.setItem(KOPIS_SESSION_KEY, clean);
+        else sessionStorage.removeItem(KOPIS_SESSION_KEY);
+      }
+    } catch {}
   },
 
   /**
@@ -60,12 +84,22 @@ export const kopisCrawlerService = {
    * KOPIS 실시간 OpenAPI 공연 목록 크롤링 및 수집 (주차별 청크 분할 및 다중 페이지네이션)
    */
   async crawlKopisConcerts({
-    serviceKey = KOPIS_DEFAULT_KEY,
+    serviceKey = '',
     startDate = null,
     endDate = null,
     onProgress = null
   } = {}) {
-    const key = (serviceKey || KOPIS_DEFAULT_KEY).trim();
+    const key = (serviceKey || this.getServiceKey() || '').trim();
+    if (!key) {
+      return {
+        success: false,
+        source: 'KOPIS 전산망',
+        count: 0,
+        addedCount: 0,
+        concerts: storageService.getConcerts(),
+        message: 'KOPIS 인증키가 설정되지 않았습니다. 관리자 센터에서 세션용 API 키를 입력하거나 매일 새벽 3시 GitHub Actions 배치를 이용해 주세요.'
+      };
+    }
     const defaultRange = this.getDefaultDateRange();
     const cleanStartDate = String(startDate || defaultRange.startDateStr).replace(/[^0-9]/g, '');
     const cleanEndDate = String(endDate || defaultRange.endDateStr).replace(/[^0-9]/g, '');
@@ -224,10 +258,14 @@ export const kopisCrawlerService = {
     let stage4Count = 0;
     let serverBatchStarted = false;
 
-    // 로컬/서버 백엔드 환경인 경우 새벽 3시 Node.js 배치(포스터·전단 OCR 및 initialRealConcerts.js 영구 반영) 동시 트리거
+    // 로컬 개발 백엔드 환경인 경우 관리자 동기화 토큰을 담아 서버 배치 트리거
     if (typeof window !== 'undefined') {
       try {
-        const syncRes = await fetch('/api/admin/kopis-sync', { method: 'POST' });
+        const adminSyncToken = (import.meta && import.meta.env && import.meta.env.VITE_ADMIN_SYNC_TOKEN) || '';
+        const syncRes = await fetch('/api/admin/kopis-sync', {
+          method: 'POST',
+          headers: adminSyncToken ? { 'X-Admin-Sync-Token': adminSyncToken } : {}
+        });
         if (syncRes.ok) {
           serverBatchStarted = true;
         }
@@ -328,9 +366,10 @@ export const kopisCrawlerService = {
   /**
    * KOPIS 공연 상세 XML 호출 (포스터 styurls 및 상세 프로그램 sty, 가격, 예매처 수집)
    */
-  async fetchConcertDetail(kopisId, serviceKey = KOPIS_DEFAULT_KEY) {
+  async fetchConcertDetail(kopisId, serviceKey = '') {
     if (!kopisId) return null;
-    const key = (serviceKey || KOPIS_DEFAULT_KEY).trim();
+    const key = (serviceKey || this.getServiceKey() || '').trim();
+    if (!key) return null;
     const baseUrl = this.getApiBaseUrl();
     const detailUrl = `${baseUrl}/${kopisId}?service=${encodeURIComponent(key)}`;
     

@@ -1,14 +1,19 @@
 import React, { useState, useEffect } from 'react';
 import { Lock, X, KeyRound, ShieldAlert } from 'lucide-react';
+import { adminAuthService } from '../services/adminAuthService.js';
 
 export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
+  const [isVerifying, setIsVerifying] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
       setPassword('');
-      setErrorMessage('');
+      const lock = adminAuthService.getLockStatus();
+      setErrorMessage(
+        lock.locked ? `로그인 시도가 너무 많습니다. ${lock.remainingSeconds}초 후 다시 시도하세요.` : ''
+      );
     }
   }, [isOpen]);
 
@@ -25,14 +30,20 @@ export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // 관리자 마스터 암호 (opus2026 또는 admin2026)
-    if (password === 'opus2026' || password === 'admin2026') {
-      onAuthenticate();
-      onClose();
-    } else {
-      setErrorMessage('올바른 관리자 인증 암호가 아닙니다.');
+    if (isVerifying) return;
+    setIsVerifying(true);
+    try {
+      const result = await adminAuthService.verifyPassword(password);
+      if (result.ok) {
+        onAuthenticate();
+        onClose();
+      } else {
+        setErrorMessage(result.message || '올바른 관리자 인증 암호가 아닙니다.');
+      }
+    } finally {
+      setIsVerifying(false);
     }
   };
 
@@ -52,6 +63,9 @@ export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
             <div className="p-2 rounded-xl bg-stone-100 dark:bg-hall-800 text-stone-700 dark:text-stone-300">
               <Lock className="w-4 h-4 text-concert-500" />
             </div>
+            <span className="font-serif font-bold text-sm text-stone-900 dark:text-stone-100">
+              관리자 인증
+            </span>
           </div>
           <button
             onClick={onClose}
@@ -70,12 +84,13 @@ export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
                 type="password"
                 required
                 autoFocus
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => {
                   setPassword(e.target.value);
                   setErrorMessage('');
                 }}
-                placeholder=""
+                placeholder="관리자 암호 입력"
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-stone-50 dark:bg-hall-850 border border-stone-200 dark:border-hall-700 text-xs text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-concert-500"
               />
             </div>
@@ -98,9 +113,10 @@ export default function AdminAuthModal({ isOpen, onClose, onAuthenticate }) {
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-xl bg-stone-900 hover:bg-black dark:bg-stone-100 dark:hover:bg-white dark:text-stone-900 text-white text-xs font-bold transition-all shadow-md"
+              disabled={isVerifying}
+              className="px-5 py-2 rounded-xl bg-stone-900 hover:bg-black dark:bg-stone-100 dark:hover:bg-white dark:text-stone-900 text-white text-xs font-bold transition-all shadow-md disabled:opacity-60"
             >
-              확인
+              {isVerifying ? '확인 중...' : '확인'}
             </button>
           </div>
         </form>

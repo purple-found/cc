@@ -10,6 +10,7 @@ export default function FilterBar({
   setViewMode,
   totalCount,
   filteredCount,
+  favoriteCount = 0,
   concerts = [],
   shouldShowConcerts = true,
   hasActiveCondition = false,
@@ -134,23 +135,46 @@ export default function FilterBar({
     setFilters({
       search: '',
       venue: 'all',
+      region: 'all',
       performerType: 'all',
       composer: 'all',
       performer: 'all',
       dateRange: 'all',
-      customDate: ''
+      customDate: '',
+      quickChip: 'none'
     });
     if (onReset) onReset();
   };
+
+  const quickChips = [
+    { id: 'today', label: '오늘 공연' },
+    { id: 'weekend', label: '이번 주말' },
+    { id: 'free', label: '무료 · 전석 초대' },
+    { id: 'tour', label: '내한 · 해외 악단' },
+    { id: 'favorites', label: `찜한 공연${favoriteCount > 0 ? ` (${favoriteCount})` : ''}` }
+  ];
+
+  const regions = [
+    { value: 'all', label: '전체 지역' },
+    { value: '서울', label: '서울' },
+    { value: '경기/인천', label: '경기 · 인천' },
+    { value: '부산/경남', label: '부산 · 울산 · 경남' },
+    { value: '대구/경북', label: '대구 · 경북' },
+    { value: '대전/충청', label: '대전 · 세종 · 충청' },
+    { value: '광주/전라', label: '광주 · 전라' },
+    { value: '강원/제주', label: '강원 · 제주' }
+  ];
 
   const hasActiveConditions = Boolean(
     filters.search ||
     localSearch ||
     filters.venue !== 'all' ||
+    (filters.region && filters.region !== 'all') ||
     (filters.performerType && filters.performerType !== 'all') ||
     filters.composer !== 'all' ||
     filters.dateRange !== 'all' ||
-    filters.customDate
+    filters.customDate ||
+    (filters.quickChip && filters.quickChip !== 'none')
   );
 
   const isFiltered = hasActiveConditions || shouldShowConcerts;
@@ -232,8 +256,51 @@ export default function FilterBar({
         </div>
       </div>
 
-      {/* Select Dropdowns Row: 4분할 구조 */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 border-t border-stone-100 dark:border-hall-800">
+      {/* Quick Discovery Chips */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        {quickChips.map((chip) => {
+          const isActive = filters.quickChip === chip.id;
+          return (
+            <button
+              key={chip.id}
+              type="button"
+              onClick={() =>
+                setFilters((prev) => ({
+                  ...prev,
+                  quickChip: prev.quickChip === chip.id ? 'none' : chip.id
+                }))
+              }
+              className={`px-3 py-1.5 rounded-full text-[11px] font-medium transition-colors shrink-0 cursor-pointer border ${
+                isActive
+                  ? 'bg-stone-900 dark:bg-concert-500 text-white border-stone-900 dark:border-concert-500'
+                  : 'bg-stone-50 dark:bg-hall-850 text-stone-600 dark:text-stone-300 border-stone-200/80 dark:border-hall-700 hover:border-stone-400'
+              }`}
+            >
+              {chip.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Select Dropdowns Row: 5분할 구조 */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 pt-3 border-t border-stone-100 dark:border-hall-800">
+        <div>
+          <label className="block text-[11px] font-semibold text-stone-500 dark:text-stone-400 mb-1.5 tracking-tight">
+            지역
+          </label>
+          <select
+            value={filters.region || 'all'}
+            onChange={(e) => setFilters({ ...filters, region: e.target.value })}
+            className="w-full px-3 py-2 rounded-lg bg-stone-50/70 dark:bg-hall-850 border border-stone-200 dark:border-hall-700 text-xs font-medium text-stone-800 dark:text-stone-200 focus:outline-none focus:border-stone-500 dark:focus:border-concert-400 truncate"
+          >
+            {regions.map((r) => (
+              <option key={r.value} value={r.value}>
+                {r.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div>
           <label className="block text-[11px] font-semibold text-stone-500 dark:text-stone-400 mb-1.5 tracking-tight">
             공연장

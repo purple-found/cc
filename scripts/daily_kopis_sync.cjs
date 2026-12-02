@@ -20,7 +20,26 @@ const http = require('http');
 const https = require('https');
 const { execFileSync } = require('child_process');
 
-const SERVICE_KEY = 'cdafc9fb4b1f4286a7e5dc59cb370c86';
+// .env 파일 환경변수 안전 로드 (외부 의존성 없음)
+try {
+  const envPath = path.resolve(__dirname, '../.env');
+  if (fs.existsSync(envPath)) {
+    const envLines = fs.readFileSync(envPath, 'utf8').split(/\r?\n/);
+    for (const line of envLines) {
+      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
+      if (m && !process.env[m[1]]) {
+        process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '').trim();
+      }
+    }
+  }
+} catch {}
+
+// KOPIS_API_KEY 환경변수(GitHub Secrets / .env) 전용 사용
+const SERVICE_KEY = (process.env.KOPIS_API_KEY || '').trim();
+if (!SERVICE_KEY) {
+  console.error('❌ [오류] KOPIS_API_KEY 환경변수(.env 또는 GitHub Secrets)가 설정되지 않았습니다.');
+  process.exit(1);
+}
 
 const kopisAgent = new http.Agent({ keepAlive: true, maxSockets: 6 });
 

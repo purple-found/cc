@@ -123,3 +123,36 @@ export function getRollingFilterDateOptions(date = new Date()) {
   options.push({ label: '날짜 직접 선택', value: 'custom' });
   return options;
 }
+
+/**
+ * KST 기준 오늘(YYYY-MM-DD)과 이번 주말(다가오는 토요일, 일요일 YYYY-MM-DD 배열) 반환
+ */
+export function getKstTodayAndWeekend(date = new Date()) {
+  const d = date instanceof Date ? date : new Date(date);
+  const utcMs = d.getTime() + d.getTimezoneOffset() * 60000;
+  const kst = new Date(utcMs + 9 * 3600000);
+  const pad = (n) => String(n).padStart(2, '0');
+  const toIso = (dt) => `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+
+  const today = toIso(kst);
+  const day = kst.getDay(); // 0=일, 6=토
+  const weekendDates = [];
+
+  if (day === 0) {
+    weekendDates.push(today);
+  } else if (day === 6) {
+    weekendDates.push(today);
+    const sun = new Date(kst);
+    sun.setDate(sun.getDate() + 1);
+    weekendDates.push(toIso(sun));
+  } else {
+    const sat = new Date(kst);
+    sat.setDate(sat.getDate() + (6 - day));
+    const sun = new Date(sat);
+    sun.setDate(sun.getDate() + 1);
+    weekendDates.push(toIso(sat), toIso(sun));
+  }
+
+  return { today, weekendDates };
+}
+

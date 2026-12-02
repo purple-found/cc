@@ -9,14 +9,30 @@ function kopisAdminSyncPlugin() {
     name: 'kopis-admin-sync-plugin',
     configureServer(server) {
       server.middlewares.use('/api/admin/kopis-sync', (req, res) => {
+        res.setHeader('Content-Type', 'application/json');
         if (req.method !== 'POST') {
           res.statusCode = 405;
           res.end(JSON.stringify({ success: false, message: 'Method Not Allowed' }));
           return;
         }
+        // CSRF 및 외부 호스트 접근 차단: localhost/127.0.0.1 Origin·Host 검증
+        const host = String(req.headers.host || '');
+        const origin = String(req.headers.origin || '');
+        const isLocalHost = /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+        const isLocalOrigin = !origin || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(origin);
+        if (!isLocalHost || !isLocalOrigin) {
+          res.statusCode = 403;
+          res.end(JSON.stringify({ success: false, message: 'Forbidden origin' }));
+          return;
+        }
+        const expectedToken = (process.env.VITE_ADMIN_SYNC_TOKEN || '').trim();
+        if (expectedToken && req.headers['x-admin-sync-token'] !== expectedToken) {
+          res.statusCode = 401;
+          res.end(JSON.stringify({ success: false, message: 'Unauthorized sync token' }));
+          return;
+        }
         if (isRunning) {
           res.statusCode = 200;
-          res.setHeader('Content-Type', 'application/json');
           res.end(JSON.stringify({ success: true, status: 'already_running' }));
           return;
         }
@@ -34,7 +50,6 @@ function kopisAdminSyncPlugin() {
           isRunning = false;
         });
         res.statusCode = 200;
-        res.setHeader('Content-Type', 'application/json');
         res.end(JSON.stringify({ success: true, status: 'started' }));
       });
     }

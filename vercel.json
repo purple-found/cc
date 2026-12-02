@@ -1,12 +1,28 @@
 {
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: http://www.kopis.or.kr; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://api.ipify.org https://*.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+        }
+      ]
+    }
+  ],
   "rewrites": [
     {
-      "source": "/api/kopis/:path*",
-      "destination": "http://www.kopis.or.kr/:path*"
+      "source": "/api/kopis/openApi/restful/pblprfr/:path*",
+      "destination": "http://www.kopis.or.kr/openApi/restful/pblprfr/:path*"
     },
     {
-      "source": "/kopis-api/:path*",
-      "destination": "http://www.kopis.or.kr/openApi/restful/:path*"
+      "source": "/api/kopis/openApi/restful/pblprfr",
+      "destination": "http://www.kopis.or.kr/openApi/restful/pblprfr"
     },
     {
       "source": "/(.*)",

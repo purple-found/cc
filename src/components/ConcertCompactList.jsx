@@ -1,10 +1,10 @@
 import React, { useState, memo } from 'react';
-import { ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, ChevronDown, ChevronUp, Heart } from 'lucide-react';
 import { extractVenueAndHall } from '../utils/parser.js';
 import { getVenueOfficialUrl } from '../utils/venueUrls.js';
 import { analyticsService } from '../services/analyticsService.js';
 
-function ConcertCompactList({ concerts = [] }) {
+function ConcertCompactList({ concerts = [], favoriteIds = [], onSelectConcert, onToggleFavorite }) {
   const [expandedConcertId, setExpandedConcertId] = useState(null);
 
   if (concerts.length === 0) {
@@ -22,6 +22,7 @@ function ConcertCompactList({ concerts = [] }) {
       <div className="divide-y divide-stone-100 dark:divide-hall-800">
         {concerts.map((concert) => {
           const isExpanded = expandedConcertId === concert.id;
+          const isFavorite = favoriteIds.includes(concert.id);
           const { cleanVenue, hallName, showHallBadge } = extractVenueAndHall(concert);
 
           return (
@@ -76,6 +77,31 @@ function ConcertCompactList({ concerts = [] }) {
 
                 {/* Right: Action Buttons */}
                 <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                  {onToggleFavorite && (
+                    <button
+                      type="button"
+                      onClick={() => onToggleFavorite(concert.id)}
+                      className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
+                        isFavorite
+                          ? 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-900 dark:bg-rose-950/40'
+                          : 'border-stone-200 dark:border-hall-700 text-stone-400 hover:text-rose-500'
+                      }`}
+                      aria-label={isFavorite ? '찜 해제' : '찜하기'}
+                    >
+                      <Heart className={`w-3.5 h-3.5 ${isFavorite ? 'fill-current' : ''}`} />
+                    </button>
+                  )}
+
+                  {onSelectConcert && (
+                    <button
+                      type="button"
+                      onClick={() => onSelectConcert(concert)}
+                      className="px-2.5 py-1.5 rounded-md border border-stone-200 dark:border-hall-700 bg-white dark:bg-hall-850 hover:bg-stone-50 dark:hover:bg-hall-800 text-stone-700 dark:text-stone-200 text-xs font-medium transition-colors cursor-pointer shrink-0"
+                    >
+                      상세
+                    </button>
+                  )}
+
                   <button
                     onClick={() => setExpandedConcertId(isExpanded ? null : concert.id)}
                     className="px-3 py-1.5 rounded-md bg-stone-100/80 hover:bg-stone-200/70 dark:bg-hall-800 dark:hover:bg-hall-700 text-stone-700 dark:text-stone-200 text-xs font-medium transition-colors flex items-center gap-1 cursor-pointer shrink-0"

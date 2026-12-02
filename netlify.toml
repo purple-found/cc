@@ -2,15 +2,25 @@
   command = "npm run build"
   publish = "dist"
 
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: http://www.kopis.or.kr; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://api.ipify.org https://*.supabase.co; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+
 [[redirects]]
-  from = "/api/kopis/*"
-  to = "http://www.kopis.or.kr/:splat"
+  from = "/api/kopis/openApi/restful/pblprfr/*"
+  to = "http://www.kopis.or.kr/openApi/restful/pblprfr/:splat"
   status = 200
   force = true
 
 [[redirects]]
-  from = "/kopis-api/*"
-  to = "http://www.kopis.or.kr/openApi/restful/:splat"
+  from = "/api/kopis/openApi/restful/pblprfr"
+  to = "http://www.kopis.or.kr/openApi/restful/pblprfr"
   status = 200
   force = true
 

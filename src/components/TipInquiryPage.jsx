@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Send, MessageSquare, CheckCircle2, ArrowLeft } from 'lucide-react';
 import { storageService } from '../services/storageService.js';
+import { sanitizeText } from '../utils/parser.js';
+import { isRemoteBackendEnabled } from '../services/backendClient.js';
 
 const INITIAL_FORM_STATE = {
   title: '',
@@ -52,25 +54,25 @@ export default function TipInquiryPage({ mode = 'tip', onSubmitTip, onBackToConc
     if (isInquiry) {
       onSubmitTip({
         type: 'inquiry',
-        title: formData.title.trim(),
+        title: sanitizeText(formData.title).slice(0, 120),
         date: todayStr,
         time: '-',
         venue: '일반 문의 / 정보 수정 요청',
-        performers: formData.performers.trim() ? [formData.performers.trim()] : ['익명 이용자'],
+        performers: formData.performers.trim() ? [sanitizeText(formData.performers).slice(0, 80)] : ['익명 이용자'],
         ticketUrl: '',
-        note: formData.note.trim()
+        note: sanitizeText(formData.note).slice(0, 2000)
       });
       setSubmittedNotice('문의가 정상적으로 접수되었습니다. 확인 후 신속히 반영하겠습니다.');
     } else {
       onSubmitTip({
         type: 'tip',
-        title: formData.title.trim(),
+        title: sanitizeText(formData.title).slice(0, 120),
         date: formData.date,
-        time: formData.time || '19:30',
-        venue: formData.venue.trim() || '공식 공연장',
-        performers: formData.performers.trim() ? [formData.performers.trim()] : ['출연진 제보 확인 중'],
-        ticketUrl: formData.ticketUrl.trim(),
-        note: formData.note.trim()
+        time: sanitizeText(formData.time || '19:30').slice(0, 20),
+        venue: sanitizeText(formData.venue || '공식 공연장').slice(0, 100),
+        performers: formData.performers.trim() ? [sanitizeText(formData.performers).slice(0, 120)] : ['출연진 제보 확인 중'],
+        ticketUrl: formData.ticketUrl.trim().slice(0, 500),
+        note: sanitizeText(formData.note).slice(0, 2000)
       });
       setSubmittedNotice('공연 제보가 정상적으로 접수되었습니다. 검토 후 공식 일정으로 등록됩니다.');
     }
@@ -112,6 +114,12 @@ export default function TipInquiryPage({ mode = 'tip', onSubmitTip, onBackToConc
             </button>
           )}
         </div>
+
+        {!isRemoteBackendEnabled() && (
+          <div className="px-3.5 py-2.5 rounded-lg bg-stone-50 dark:bg-hall-850 border border-stone-200/80 dark:border-hall-800 text-[11px] text-stone-500 dark:text-stone-400">
+            현재 브라우저 로컬 저장 모드로 동작 중입니다. 서버 DB(Supabase) 환경변수가 연결되면 모든 접수 내역이 중앙 서버에 실시간 저장됩니다.
+          </div>
+        )}
 
         {submittedNotice && (
           <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-xs text-emerald-900 dark:text-emerald-200 font-medium">

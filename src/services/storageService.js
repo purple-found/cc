@@ -1,7 +1,6 @@
 import { safeParseJSON, formatKSTDateTime } from '../utils/parser.js';
 import { initialHalls } from '../data/initialHalls.js';
 import { initialPosts } from '../data/initialPosts.js';
-import initialRealConcerts from '../data/initialRealConcerts.js';
 
 // v53: OCR 작품번호 손상(BWV 5% -> BWV 508, K. 3% -> K. 303, 0다/0이 -> Op.) 자동 복원 및 % 기호 원천 차단 방화벽 적용
 const CONCERTS_KEY = 'opus_korea_concerts_v53';
@@ -10,6 +9,9 @@ const POSTS_KEY = 'opus_korea_posts_v4';
 const THEME_KEY = 'opus_korea_theme_v3';
 const TIPS_KEY = 'opus_korea_tips_v3';
 const BLOCKED_IPS_KEY = 'opus_korea_blocked_ips_v1';
+const FAVORITES_KEY = 'opus_korea_favorites_v1';
+
+let _cachedInitialConcerts = [];
 
 // 이전 버전의 로컬 캐시 키 정리 (QuotaExceededError 원천 방지)
 try {
@@ -34,24 +36,45 @@ function arraysEqual(a, b) {
 
 export const storageService = {
   // ───────────────────────── 공연 (Concerts) ─────────────────────────
+  // 초기 대용량 공연 데이터 비동기 지연 로드 (메인 엔트리 번들 경량화)
+  async loadConcertsAsync() {
+    if (_cachedInitialConcerts.length === 0) {
+      try {
+        const mod = await import('../data/initialRealConcerts.js');
+        const list = mod.initialRealConcerts || mod.default || [];
+        if (Array.isArray(list)) {
+          _cachedInitialConcerts = list;
+        }
+      } catch (e) {
+        console.warn('[데이터 지연 로드 오류]', e.message);
+      }
+    }
+    return this.getConcerts(_cachedInitialConcerts);
+  },
+
   // 공연 목록 조회 (KOPIS 전산망 실존 공식 공연 기본 제공)
-  getConcerts() {
+  getConcerts(seedConcerts = _cachedInitialConcerts) {
+    const baseSeed = Array.isArray(seedConcerts) ? seedConcerts : [];
     try {
       if (typeof localStorage === 'undefined') {
-        return initialRealConcerts || [];
+        return baseSeed;
       }
       const raw = localStorage.getItem(CONCERTS_KEY);
       if (!raw) {
-        // 최초 로드시 KOPIS 실존 공식 공연 전수 캐싱
-        localStorage.setItem(CONCERTS_KEY, JSON.stringify(initialRealConcerts || []));
-        return initialRealConcerts || [];
+        if (baseSeed.length > 0) {
+          localStorage.setItem(CONCERTS_KEY, JSON.stringify(baseSeed));
+        }
+        return baseSeed;
       }
-      const parsed = safeParseJSON(raw, initialRealConcerts || []);
+      const parsed = safeParseJSON(raw, baseSeed);
       if (!Array.isArray(parsed) || parsed.length === 0) {
-        return initialRealConcerts || [];
+        return baseSeed;
+      }
+      if (baseSeed.length === 0) {
+        return parsed;
       }
       // initialRealConcerts에서 정리된 과거 월(지난달 이전) KOPIS 데이터는 캐시에서도 자동 정리하되, 관리자 수동 등록/제보 승인 공연은 보존
-      const initialMap = new Map((initialRealConcerts || []).map(c => [c.id || c.kopisId, c]));
+      const initialMap = new Map(baseSeed.map(c => [c.id || c.kopisId, c]));
       let hasUpdate = false;
       const filteredParsed = parsed.filter(c => {
         const key = c.id || c.kopisId;
@@ -96,7 +119,7 @@ export const storageService = {
 
       // initialRealConcerts에 새로 추가된 신규 공연 즉시 병합
       const existingIds = new Set(synced.map(c => c.id || c.kopisId));
-      const missingConcerts = (initialRealConcerts || []).filter(c => !existingIds.has(c.id || c.kopisId));
+      const missingConcerts = baseSeed.filter(c => !existingIds.has(c.id || c.kopisId));
       if (missingConcerts.length > 0) {
         hasUpdate = true;
         synced.push(...missingConcerts);
@@ -115,7 +138,7 @@ export const storageService = {
       }
       return safeSynced;
     } catch (e) {
-      return (initialRealConcerts || []).map(c => ({
+      return baseSeed.map(c => ({
         ...c,
         composers: Array.isArray(c.composers) ? c.composers.filter(comp => comp && comp !== '클래식 명작') : [],
         pieces: Array.isArray(c.pieces) ? c.pieces : [],
@@ -662,6 +685,32 @@ export const storageService = {
     } catch {
       return { allowed: true };
     }
+  },
+
+  // ───────────────────────── 관심 공연 찜 (Favorites) ─────────────────────────
+  getFavoriteIds() {
+    try {
+      if (typeof localStorage === 'undefined') return [];
+      const raw = localStorage.getItem(FAVORITES_KEY);
+      if (!raw) return [];
+      const parsed = safeParseJSON(raw, []);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  },
+
+  toggleFavorite(concertId) {
+    if (!concertId) return this.getFavoriteIds();
+    const list = this.getFavoriteIds();
+    const exists = list.includes(concertId);
+    const updated = exists ? list.filter((id) => id !== concertId) : [concertId, ...list];
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(updated));
+      }
+    } catch {}
+    return updated;
   },
 
   // 전체 데이터 리셋

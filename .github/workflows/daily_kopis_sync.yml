@@ -31,6 +31,7 @@ jobs:
       - name: Run Daily 5-Stage KOPIS & Poster Sync
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
         run: node scripts/daily_kopis_sync.cjs
 
       - name: Commit & Push Updated Concert Dataset

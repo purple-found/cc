@@ -1,4 +1,4 @@
-import React, { useState, useMemo, memo } from 'react';
+import React, { useState, useMemo, useRef, memo } from 'react';
 import { ChevronLeft, ChevronRight, Calendar as CalendarIcon, Music, ExternalLink, ChevronDown, ChevronUp, Ticket } from 'lucide-react';
 import { formatKoreanDate, extractVenueAndHall } from '../utils/parser';
 import { getVenueOfficialUrl } from '../utils/venueUrls';
@@ -252,7 +252,7 @@ function getConcertPriorityScore(c) {
   return score;
 }
 
-function ConcertCalendar({ concerts }) {
+function ConcertCalendar({ concerts, onSelectConcert }) {
   const now = new Date();
   const defaultYear = now.getFullYear();
   const defaultMonth = now.getMonth() + 1;
@@ -260,6 +260,7 @@ function ConcertCalendar({ concerts }) {
   const [currentMonth, setCurrentMonth] = useState(defaultMonth);
   const [selectedDate, setSelectedDate] = useState(null);
   const [expandedConcertId, setExpandedConcertId] = useState(null);
+  const selectedPanelRef = useRef(null);
 
   const prevMonth = () => {
     if (currentMonth === 1) {
@@ -376,8 +377,20 @@ function ConcertCalendar({ concerts }) {
           return (
             <div
               key={dateString}
-              onClick={() => setSelectedDate(hasConcert ? (isSelected ? null : dateString) : null)}
-              className={`min-h-[88px] p-2 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
+              onClick={() => {
+                if (!hasConcert) {
+                  setSelectedDate(null);
+                  return;
+                }
+                const next = isSelected ? null : dateString;
+                setSelectedDate(next);
+                if (next) {
+                  setTimeout(() => {
+                    selectedPanelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }, 50);
+                }
+              }}
+              className={`min-h-[68px] sm:min-h-[88px] p-1.5 sm:p-2 rounded-lg border transition-colors cursor-pointer flex flex-col justify-between ${
                 isSelected
                   ? 'border-stone-900 dark:border-concert-400 bg-stone-50 dark:bg-hall-800'
                   : hasConcert
@@ -400,22 +413,32 @@ function ConcertCalendar({ concerts }) {
               </div>
 
               {hasConcert && (
-                <div className="space-y-1 mt-1.5">
-                  {dayConcerts.slice(0, 1).map((c) => (
-                    <div
-                      key={c.id}
-                      className="text-[10px] font-medium px-1.5 py-0.5 rounded-sm bg-stone-50 dark:bg-hall-800 text-stone-800 dark:text-stone-200 truncate border border-stone-200/70 dark:border-hall-700"
-                      title={`${c.title} (${c.venue || '공연장'})`}
-                    >
-                      {c.title}
-                    </div>
-                  ))}
-                  {dayConcerts.length > 1 && (
-                    <p className="text-[9px] text-stone-500 dark:text-stone-400 font-medium px-0.5">
-                      외 {dayConcerts.length - 1}편
-                    </p>
-                  )}
-                </div>
+                <>
+                  {/* 모바일용 컴팩트 점 표시 */}
+                  <div className="flex sm:hidden items-center gap-1 mt-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-concert-600 dark:bg-concert-400" />
+                    <span className="text-[10px] text-stone-500 dark:text-stone-400 font-medium truncate">
+                      {dayConcerts.length}편
+                    </span>
+                  </div>
+                  {/* 태블릿/데스크톱용 대표 공연 제목 */}
+                  <div className="hidden sm:block space-y-1 mt-1.5">
+                    {dayConcerts.slice(0, 1).map((c) => (
+                      <div
+                        key={c.id}
+                        className="text-[10px] font-medium px-1.5 py-0.5 rounded-sm bg-stone-50 dark:bg-hall-800 text-stone-800 dark:text-stone-200 truncate border border-stone-200/70 dark:border-hall-700"
+                        title={`${c.title} (${c.venue || '공연장'})`}
+                      >
+                        {c.title}
+                      </div>
+                    ))}
+                    {dayConcerts.length > 1 && (
+                      <p className="text-[9px] text-stone-500 dark:text-stone-400 font-medium px-0.5">
+                        외 {dayConcerts.length - 1}편
+                      </p>
+                    )}
+                  </div>
+                </>
               )}
             </div>
           );
@@ -424,7 +447,7 @@ function ConcertCalendar({ concerts }) {
 
       {/* Selected Date Focus Panel */}
       {selectedDate && (
-        <div className="mt-6 p-5 rounded-xl bg-stone-50/70 dark:bg-hall-850 border border-stone-200 dark:border-hall-800 space-y-4">
+        <div ref={selectedPanelRef} className="mt-6 p-5 rounded-xl bg-stone-50/70 dark:bg-hall-850 border border-stone-200 dark:border-hall-800 space-y-4">
           <div className="flex items-center justify-between border-b border-stone-200/70 dark:border-hall-700 pb-3">
             <h3 className="font-serif font-bold text-sm md:text-base text-stone-900 dark:text-stone-100">
               {formatKoreanDate(selectedDate)} 공연 ({selectedConcerts.length}편)
@@ -462,7 +485,12 @@ function ConcertCalendar({ concerts }) {
                           </span>
                         )}
                       </div>
-                      <h4 className="font-serif text-xs sm:text-[13px] font-bold text-stone-900 dark:text-stone-100 line-clamp-1">
+                      <h4
+                        onClick={() => onSelectConcert && onSelectConcert(c)}
+                        className={`font-serif text-xs sm:text-[13px] font-bold text-stone-900 dark:text-stone-100 line-clamp-1 ${
+                          onSelectConcert ? 'cursor-pointer hover:text-concert-700 dark:hover:text-concert-300' : ''
+                        }`}
+                      >
                         {c.title}
                       </h4>
                       <p className="text-[11px] text-stone-500 dark:text-stone-400 mt-0.5 truncate">

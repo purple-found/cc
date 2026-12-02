@@ -66,6 +66,24 @@ export function sanitizeText(text) {
 }
 
 /**
+ * 개인정보 보호용 IP 주소 마스킹 (예: 121.134.45.10 -> 121.134.***.***)
+ */
+export function maskIpAddress(ip) {
+  if (!ip || typeof ip !== 'string') return '비공개';
+  const clean = ip.trim();
+  if (clean.startsWith('local-')) return '로컬 세션';
+  const ipv4 = clean.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (ipv4) {
+    return `${ipv4[1]}.${ipv4[2]}.***.***`;
+  }
+  if (clean.includes(':')) {
+    const parts = clean.split(':');
+    return `${parts.slice(0, 2).join(':')}:****`;
+  }
+  return '비공개';
+}
+
+/**
  * 한국 표준시(KST, UTC+9) 기준 날짜/시간 문자열 포맷팅 (YYYY-MM-DD HH:mm)
  * 브라우저 및 시스템 시차(UTC 등)와 관계없이 항상 대한민국 표준시(KST)로 정확히 표시
  */
