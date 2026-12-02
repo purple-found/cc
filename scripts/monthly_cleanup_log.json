@@ -1,5 +1,13 @@
 [
   {
+    "executedAt": "2026-12-03 04:42:12 KST",
+    "cutoffDate": "2026-12-01",
+    "totalBefore": 792,
+    "removedCount": 0,
+    "remainingCount": 792,
+    "sampleRemoved": []
+  },
+  {
     "executedAt": "2026-12-01 03:50:59 KST",
     "cutoffDate": "2026-12-01",
     "totalBefore": 1693,
