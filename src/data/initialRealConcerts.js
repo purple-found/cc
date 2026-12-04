@@ -1,9 +1,9 @@
 /**
  * KOPIS(공연예술통합전산망) OpenAPI 실시간 전수 수집 실제 클래식 공연 데이터
- * 대한민국 전역 867건 전수 적재
+ * 대한민국 전역 892건 전수 적재
  * 복합 공연장 세부 홀 정보 (콘서트홀, IBK챔버홀, 리사이틀홀, 인춘아트홀 등) 100% 매핑
  * 4단계 자동 파이프라인(KOPIS 소개글 -> 공식 상세페이지 -> 포스터·소개전단 이미지 OCR -> 제목 매칭) 기반 실제 연주곡(Pieces) 적재 완료
- * 마지막 자동 갱신 일시: 2026-12-04 04:37:48 KST
+ * 마지막 자동 갱신 일시: 2026-12-05 03:51:39 KST
  */
 
 export const INITIAL_REAL_CONCERTS = [
@@ -2768,7 +2768,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "R석 110,000원, S석 90,000원, A석 70,000원, B석 50,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26012708",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "예술의전당 [서울]",
     "crawlerBlocked": false,
@@ -2803,7 +2803,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 10,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26006399",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "아트센터인천 (다목적홀)",
     "crawlerBlocked": false,
@@ -2835,7 +2835,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 60,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014952",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "부산콘서트홀 (콘서트홀)",
     "crawlerBlocked": false,
@@ -2894,7 +2894,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "R석 50,000원, S석 30,000원",
     "ticketUrl": "https://booking.naver.com/booking/12/bizes/1748401",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "김해문화의전당",
     "crawlerBlocked": false,
@@ -2917,7 +2917,7 @@ export const INITIAL_REAL_CONCERTS = [
     "venue": "예술의전당",
     "hall": "리사이틀홀",
     "region": "서울",
-    "status": "공연예정",
+    "status": "지나간공연",
     "category": "클래식",
     "pieces": [
       "A. Vivaldi: Sposa son disprezzata (나는 멸시받는 아내라오)",
@@ -2950,7 +2950,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석 15,000원",
     "ticketUrl": "http://cccf.moonhwain.net/rsvc/rsv_pm.html?b_id=cccf&p_idx=130",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "춘천문화예술회관",
     "crawlerBlocked": false,
@@ -2979,7 +2979,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석 10,000원",
     "ticketUrl": "https://ticket.yes24.com/Perf/60817",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "낙동아트센터",
     "crawlerBlocked": false,
@@ -3020,7 +3020,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "공식 예매처 참조",
     "ticketUrl": "https://booking.naver.com/booking/5/bizes/1610089",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "피오레아트앤엔터(피오레움)",
     "crawlerBlocked": false,
@@ -3041,7 +3041,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "A석 20,000원, B석 10,000원",
     "ticketUrl": "https://classicbusan.busan.go.kr/product/performance/253356",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "부산콘서트홀",
     "crawlerBlocked": false,
@@ -3077,7 +3077,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석 10,000원",
     "ticketUrl": "https://booking.naver.com/booking/12/bizes/1289530",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "하우스오브베르",
     "crawlerBlocked": false,
@@ -3118,7 +3118,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 50,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=P0004873",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "세종문화회관",
     "crawlerBlocked": false,
@@ -3159,7 +3159,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 33,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016274",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "현대카드 언더스테이지",
     "crawlerBlocked": false,
@@ -3220,7 +3220,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "1층석 20,000원, 2층석 10,000원",
     "ticketUrl": "https://www.nanumticket.or.kr/pe/detail.html?p_marking=&p_new=&start2=0&page_no2=1&p_idx=14184",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "을숙도문화회관",
     "crawlerBlocked": false,
@@ -3284,7 +3284,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 35,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015737",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "예술의전당 [서울]",
     "crawlerBlocked": false,
@@ -3316,7 +3316,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 50,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015871",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "롯데콘서트홀",
     "crawlerBlocked": false,
@@ -3359,7 +3359,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "공식 예매처 참조",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015516",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "대구콘서트하우스",
     "crawlerBlocked": false,
@@ -3401,7 +3401,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "R석 20,000원, S석 10,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015571",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "대전예술의전당",
     "crawlerBlocked": false,
@@ -3439,7 +3439,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 30,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016183",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "금호아트홀 연세",
     "crawlerBlocked": false,
@@ -3474,7 +3474,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석무료",
     "ticketUrl": "http://www.ticketlink.co.kr/product/67061",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "대구학생문화센터",
     "crawlerBlocked": false,
@@ -3507,7 +3507,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석 2,000원",
     "ticketUrl": "https://dnac.moonhwain.net:451/rsvc/rsv_pm_detail.html?pfmIng=1&p_idx=211",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "동래문화회관",
     "crawlerBlocked": false,
@@ -3538,7 +3538,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석무료",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016364",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "성남아트센터",
     "crawlerBlocked": false,
@@ -3573,7 +3573,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "R석 10,000원, S석 5,000원",
     "ticketUrl": "http://cwart.moonhwain.kr/rsvc/rsv_pm.html?b_id=cwart&p_idx=64",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "성산아트홀",
     "crawlerBlocked": false,
@@ -3604,7 +3604,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 20,000원",
     "ticketUrl": "https://booking.naver.com/booking/12/bizes/1269745",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "콘서트홀 나누",
     "crawlerBlocked": false,
@@ -3640,7 +3640,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석 20,000원",
     "ticketUrl": "https://booking.naver.com/booking/12/bizes/1684115",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "음악정원홀",
     "crawlerBlocked": false,
@@ -3682,7 +3682,7 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "price": "전석무료",
     "ticketUrl": "https://www.sejongpac.or.kr/dfac/dfacPerformance/dfacPerformance/performTicket.do?performIdx=37907&menuNo=1200007",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "꿈의숲아트센터",
     "crawlerBlocked": false,
@@ -3713,7 +3713,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석 50,000원",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016952",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "영산아트홀",
     "crawlerBlocked": false,
@@ -3747,7 +3747,7 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [],
     "price": "전석무료",
     "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016833",
-    "status": "공연예정",
+    "status": "지나간공연",
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "과천시민회관",
     "crawlerBlocked": false,
@@ -3766,6 +3766,39 @@ export const INITIAL_REAL_CONCERTS = [
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308118_202612030135380500.jpg"
     ]
+  },
+  {
+    "id": "kopis-PF308214",
+    "kopisId": "PF308214",
+    "title": "쌀롱드무지끄, UN Univers: 하나의 세계",
+    "date": "2026-12-04",
+    "time": "19:30",
+    "venue": "쌀롱드무지끄",
+    "city": "서울특별시",
+    "performerType": "실내악",
+    "composers": [
+      "바흐",
+      "드보르작"
+    ],
+    "pieces": [
+      "바흐: J.C.Bach sonata for piano 4hands op.18 No. 5",
+      "G.Faure: dolly suite op.56 for piano 4hands No. 1 Berceuse",
+      "G.Faure: No. 3 Le jardin de dolly No. 4 Kitty-valse",
+      "G.Faure: No. 6 Le pas espagnole",
+      "A.Dvorak: Slavonic dance for piano 4hands op.72 No. 2, op.46 No. 8",
+      "A.Dvorak: C.Saint saens / Danse macabre, op.40",
+      "A.Dvorak: [Narratrice et invitee d'honneur - Mezzo sop. 소라]",
+      "A.Dvorak: 김효근 작사.작곡 / 눈"
+    ],
+    "price": "공식 예매처 참조",
+    "ticketUrl": "https://booking.naver.com/booking/12/bizes/205605",
+    "status": "지나간공연",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "쌀롱드무지끄",
+    "crawlerBlocked": false,
+    "description": "쌀롱드무지끄에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308214_261204_135101.jpg",
+    "hall": null
   },
   {
     "id": "kopis-PF303451",
@@ -7849,6 +7882,46 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308187",
+    "kopisId": "PF308187",
+    "title": "강은실 바이올린 독주회",
+    "date": "2026-12-08",
+    "time": "19:30",
+    "venue": "금호아트홀 연세",
+    "city": "서울특별시",
+    "performerType": "독주회",
+    "composers": [
+      "슈만",
+      "슈베르트",
+      "사라사테"
+    ],
+    "pieces": [
+      "Clara Schumann: 3 Romances, Op.22",
+      "Franz Schubert: Sonata in a Minor, D.385",
+      "Pablo de Sarasate: Introduction et Tarentelle, Op.43",
+      "Camille Saint-Saens: Violin Sonata No-I in d Minor, Op.75"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016929",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "금호아트홀 연세",
+    "crawlerBlocked": false,
+    "description": "금호아트홀 연세에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308187_261204_113257.gif",
+    "hall": "금호아트홀 연세",
+    "performers": [
+      "강은실",
+      "방인주"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308187_202612041132572273.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308187_202612041132572232.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308187_202612041132571681.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308187_202612041132571280.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF303224",
     "kopisId": "PF303224",
     "title": "대구콘서트하우스 특별음악회: Ensemble Eins 현대음악 콘서트",
@@ -9684,6 +9757,75 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308106_202612030104219030.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308250",
+    "kopisId": "PF308250",
+    "title": "유키 구라모토 콘서트: Peacefully [고창]",
+    "date": "2026-12-10",
+    "time": "19:30",
+    "venue": "고창문화의전당",
+    "city": "전북특별자치도",
+    "performerType": "실내악",
+    "composers": [],
+    "pieces": [
+      "Yuhki Kuramoto: Lake Louise, Romance S",
+      "Yuhki Kuramoto: 'Lake Louise', 'Romance', Meditation', 'Dawn' gel"
+    ],
+    "price": "전석 10,000원",
+    "ticketUrl": "http://ticket.gcac.kr/?p_idx=227",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "고창문화의전당",
+    "crawlerBlocked": false,
+    "description": "고창문화의전당에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308250_261204_154021.jpg",
+    "hall": "공연장",
+    "performers": [
+      "유키 구라모토"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308250_202612040340213401.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308250_202612040340213110.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308201",
+    "kopisId": "PF308201",
+    "title": "제12회 구미왕산초등학교 학생오케스트라 정기연주회",
+    "date": "2026-12-10",
+    "time": "19:00",
+    "venue": "구미시문화예술회관",
+    "city": "경상북도",
+    "performerType": "오케스트라",
+    "composers": [
+      "슈트라우스"
+    ],
+    "pieces": [
+      "Carmen Overture",
+      "J. Strauss II: Die Fledermaus Overture"
+    ],
+    "price": "전석무료",
+    "ticketUrl": "http://www.ticketlink.co.kr/product/67404",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "구미시문화예술회관",
+    "crawlerBlocked": false,
+    "description": "구미시문화예술회관에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308201_261204_132345.jpg",
+    "hall": "대공연장",
+    "performers": [
+      "김수관",
+      "피재권",
+      "박한별",
+      "임수빈",
+      "이하윤",
+      "윤은채",
+      "김주은 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308201_202612040123455660.jpg"
     ]
   },
   {
@@ -12271,6 +12413,58 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308257",
+    "kopisId": "PF308257",
+    "title": "우리 아이와 함께하는 첫 크리스마스 콘서트: 산타가 부탁한 음악회 (16시)",
+    "date": "2026-12-12",
+    "time": "16:00",
+    "venue": "SC BRIGHT HALL",
+    "city": "서울특별시",
+    "performerType": "실내악",
+    "composers": [],
+    "pieces": [],
+    "price": "전석 30,000원",
+    "ticketUrl": "https://booking.naver.com/booking/5/bizes/1740644",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "SC BRIGHT HALL",
+    "crawlerBlocked": false,
+    "description": "SC BRIGHT HALL에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308257_261204_160121.png",
+    "hall": "SC BRIGHT HALL",
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308257_202612040401213570.png"
+    ]
+  },
+  {
+    "id": "kopis-PF308254",
+    "kopisId": "PF308254",
+    "title": "함께하는 오케스트라 IBK TOGETHER 연말 연주회 [부천]",
+    "date": "2026-12-12",
+    "time": "17:00",
+    "venue": "부천아트센터",
+    "city": "경기도",
+    "performerType": "오케스트라",
+    "composers": [],
+    "pieces": [],
+    "price": "전석무료",
+    "ticketUrl": "https://www.bac.or.kr/product/ko/performance/253614",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "부천아트센터",
+    "crawlerBlocked": false,
+    "description": "부천아트센터에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308254_261204_155122.jpg",
+    "hall": "콘서트홀",
+    "performers": [
+      "백윤학",
+      "정선아 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308254_202612040351227700.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF300689",
     "kopisId": "PF300689",
     "title": "쇼팽으로 만나는 겨울왕국 [서울]",
@@ -13118,7 +13312,7 @@ export const INITIAL_REAL_CONCERTS = [
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "피오레아트앤엔터(피오레움)",
     "crawlerBlocked": false,
-    "description": "[공연소개]\n\n피아노 인플루언서 밤하늘의 피마카세 그 마지막 공연이 12월 13일 피오레움에서 펼쳐집니다.\n\n마지막 공연��� 만큼 관객들을 위한 밤하늘의 클래식 무대와 피마카세 전매특허 신청곡 연주가 함께 구성되어 있는 만큼 보러 오신 관객분들에게 마지막 좋은 추억으로 남기를 바랍니다.\n\n여러분들과 함께해서 더욱 행복했던 밤하늘의 피마카세 그 마지막 공연도 많은 분들을 함께 뵐 수 있기를 바랍니다!\n\n우리 곧 만나요!",
+    "description": "[공연소개]\n\n피아노 인플루언서 밤하늘의 피마카세 그 마지막 공연이 12월 13일 피오레움에서 펼쳐집니다.\n\n마지막 공연인 만큼 관객들을 위한 밤하늘의 클래식 무대와 피마카세 전매특허 신청곡 연주가 함께 구성되어 있는 만큼 보러 오신 관객분들에게 마지막 좋은 추억으로 남기를 바랍니다.\n\n여러분들과 함께해서 더욱 행복했던 밤하늘의 피마카세 그 마지막 공연도 많은 분들을 함께 뵐 수 있기를 바랍니다!\n\n우리 곧 만나요!",
     "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF307026_261120_100734.png",
     "hall": "피오레움",
     "introImages": [
@@ -13447,6 +13641,78 @@ export const INITIAL_REAL_CONCERTS = [
     "description": "쌀롱드무지끄에서 펼쳐지는 정통 클래식 무대.",
     "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF307986_261202_124624.jpg",
     "hall": null
+  },
+  {
+    "id": "kopis-PF308202",
+    "kopisId": "PF308202",
+    "title": "제1회 송포유 콰이어 정기연주회: 송포유 콰이어의 사계",
+    "date": "2026-12-13",
+    "time": "19:00",
+    "venue": "로데아트센터",
+    "city": "서울특별시",
+    "performerType": "성악/합창",
+    "composers": [],
+    "pieces": [],
+    "price": "전석무료",
+    "ticketUrl": "https://www.enticket.com:469/pfm/sub01_view.html?p_idx=4533",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "로데아트센터",
+    "crawlerBlocked": false,
+    "description": "로데아트센터에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308202_261204_132505.jpg",
+    "hall": "콘서트홀",
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308202_202612040125056380.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308184",
+    "kopisId": "PF308184",
+    "title": "제12회 대구색소폰콰이어 정기연주회: 클래식아카이브 with saxophone [대구]",
+    "date": "2026-12-13",
+    "time": "17:00",
+    "venue": "수성아트피아",
+    "city": "대구광역시",
+    "performerType": "성악/합창",
+    "composers": [
+      "모차르트",
+      "베토벤",
+      "브람스"
+    ],
+    "pieces": [
+      "J. Brahms: Hungarian Dance No. 5",
+      "J. Brahms: Concerto in La minore",
+      "J. Brahms: Symphony No. 5 Mvmt.4",
+      "J. Brahms: Concerto D'Amore",
+      "L. V. Beethoven: Symphony No. 40 in Sol m. KW 550",
+      "W. A. Mozart: QUEEN'S MEDLEY from 'Bohemian Rhapsody/ Queen"
+    ],
+    "price": "전석 10,000원",
+    "ticketUrl": "http://www.ticketlink.co.kr/product/67474",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "수성아트피아",
+    "crawlerBlocked": false,
+    "description": "수성아트피아에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308184_261204_112809.jpg",
+    "hall": "소공연장",
+    "performers": [
+      "남경림",
+      "허수연",
+      "안효주",
+      "박현수",
+      "윤대원",
+      "황요한",
+      "유주형 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308184_202612041128094614.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308184_202612041128094463.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308184_202612041128094122.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308184_202612041128093401.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308184_202612041128093120.jpg"
+    ]
   },
   {
     "id": "kopis-PF297125",
@@ -15462,7 +15728,7 @@ export const INITIAL_REAL_CONCERTS = [
       "레하르"
     ],
     "pieces": [
-      "Come Paride vezzoso",
+      "레하르: Come Paride vezzoso",
       "F. Lehár: Lippen schweigen"
     ],
     "price": "전석 10,000원",
@@ -16327,7 +16593,7 @@ export const INITIAL_REAL_CONCERTS = [
     "source": "KOPIS 전산망 공식 수집",
     "sourceHall": "금산다락원 생명의집",
     "crawlerBlocked": false,
-    "description": "[공연소개]\n\n120년 전통의 프랑스 파리나무십자가 소년합창단이 맑고 청아한 목소리로 선사하는 천상의 하모니! 클래식 ��곡과 세계 각국의 민요, 프랑스 샹송 및 아름다운 캐럴까지 다채로운 음악을 통해 사랑과 평화, 희망의 메시지를 전하는 감동의 무대.",
+    "description": "[공연소개]\n\n120년 전통의 프랑스 파리나무십자가 소년합창단이 맑고 청아한 목소리로 선사하는 천상의 하모니! 클래식 ���곡과 세계 각국의 민요, 프랑스 샹송 및 아름다운 캐럴까지 다채로운 음악을 통해 사랑과 평화, 희망의 메시지를 전하는 감동의 무대.",
     "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308048_261202_152538.jpg",
     "hall": "대공연장",
     "introImages": [
@@ -16364,6 +16630,39 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308099_202612031157237330.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308243",
+    "kopisId": "PF308243",
+    "title": "서귀포예술의전당 & 제주특별자치도립 서귀포예술단 공동기획, 송년음악회: Goodbye, Sing the Joy [제주 서귀포]",
+    "date": "2026-12-17",
+    "time": "19:30",
+    "venue": "서귀포예술의전당",
+    "city": "제주특별자치도",
+    "performerType": "실내악",
+    "composers": [
+      "베토벤"
+    ],
+    "pieces": [
+      "L. v. Beethoven: Egmont Overture, Op. 84",
+      "L. v. Beethoven: Sxmph?' No. 9 in D Minor, Op 125 'Choral' 4tl mo.'."
+    ],
+    "price": "1층석 10,000원, 2층석 5,000원",
+    "ticketUrl": "https://eticket.seogwipo.go.kr/performance/view?bmcode=show_seogwipo_culture&prodSeq=3000003920",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "서귀포예술의전당",
+    "crawlerBlocked": false,
+    "description": "서귀포예술의전당에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308243_261204_151548.jpg",
+    "hall": "대극장",
+    "performers": [
+      "이동호",
+      "홍지민"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308243_202612040315487310.jpg"
     ]
   },
   {
@@ -19712,8 +20011,8 @@ export const INITIAL_REAL_CONCERTS = [
       "차이콥스키"
     ],
     "pieces": [
-      "Tragic Overture, Op. 81",
-      "Violin Concerto No. 1 in G Minor, Op. 26",
+      "차이콥스키: Tragic Overture, Op. 81",
+      "차이콥스키: Violin Concerto No. 1 in G Minor, Op. 26",
       "P. I. Tchaikovsky: Symphony No. 5 in E Minor, Op. 64"
     ],
     "price": "R석 80,000원, S석 50,000원, A석 30,000원",
@@ -19781,6 +20080,83 @@ export const INITIAL_REAL_CONCERTS = [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308069_202612031030042312.jpg",
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308069_202612031030042151.jpg",
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308069_202612031030041770.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308247",
+    "kopisId": "PF308247",
+    "title": "바로크 in 모던 송년음악회",
+    "date": "2026-12-20",
+    "time": "14:00",
+    "venue": "예술의전당 [서울]",
+    "city": "서울특별시",
+    "performerType": "실내악",
+    "composers": [
+      "헨델"
+    ],
+    "pieces": [
+      "G. F. Handel: Chncerto grosso in F Maier. Op. 6. No. 2",
+      "G. F. Handel: in D Minor. O\". 9. No. 2 -",
+      "G. F. Handel: Cantata (Ich hatx - gcnug). (Ich freue mich > from BWV 82",
+      "G. F. Handel: Cantata Wachet auf. ruft die Stimme> BWV"
+    ],
+    "price": "R석 30,000원, S석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017257",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "예술의전당 [서울]",
+    "crawlerBlocked": false,
+    "description": "예술의전당 [서울]에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308247_261204_152554.gif",
+    "hall": "IBK챔버홀",
+    "performers": [
+      "임성언",
+      "차민선",
+      "한수혜",
+      "이윤희",
+      "최혜정",
+      "변정인",
+      "양지욱 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308247_202612040325543790.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308239",
+    "kopisId": "PF308239",
+    "title": "임수정 피아노 렉처 리사이틀",
+    "date": "2026-12-20",
+    "time": "19:30",
+    "venue": "영산아트홀",
+    "city": "서울특별시",
+    "performerType": "독주회",
+    "composers": [
+      "바흐",
+      "베토벤",
+      "라흐마니노프"
+    ],
+    "pieces": [
+      "J. S. Bach: \"Sheep May Safely Graze\", BWV 208",
+      "L. v. Beethoven: Piano Sonata No. 26 in E-flat Major, Op.81a 'Les Adieux'",
+      "S. Rachmaninoff: Moments Musicaux, Op. 16 No. 3 in B Minor",
+      "S. Rachmaninoff: No. 4 in E Minor No. 5 in D-flat Major",
+      "S. Rachmaninoff: Toccata Op. 1 5"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016733",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "영산아트홀",
+    "crawlerBlocked": false,
+    "description": "영산아트홀에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308239_261204_150035.gif",
+    "hall": "영산아트홀",
+    "performers": [
+      "임수정"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308239_202612040300355940.jpg"
     ]
   },
   {
@@ -20907,6 +21283,41 @@ export const INITIAL_REAL_CONCERTS = [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308055_202612020422067502.jpg",
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308055_202612020422066651.jpg",
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308055_202612020422066450.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308249",
+    "kopisId": "PF308249",
+    "title": "어울아트센터 송년음악회: 함께라서 빛나는 순간 [대구]",
+    "date": "2026-12-22",
+    "time": "19:30",
+    "venue": "어울아트센터(구. 대구북구문예회관)",
+    "city": "대구광역시",
+    "performerType": "실내악",
+    "composers": [
+      "슈트라우스"
+    ],
+    "pieces": [
+      "슈트라우스: Hungarian Rhapsody Op.68",
+      "슈트라우스: Feuerfest, Polka Francaise, Op.269",
+      "슈트라우스: Ohne Sorgen Polka, Op.271",
+      "J. Strauss: Symphony No. 9 in d Minor Op.125 4th"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://www.ticketlink.co.kr/product/67436",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "어울아트센터(구. 대구북구문예회관)",
+    "crawlerBlocked": false,
+    "description": "어울아트센터(구. 대구북구문예회관)에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308249_261204_153402.jpg",
+    "hall": "대공연장",
+    "performers": [
+      "서찬영",
+      "오국환 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308249_202612040334026500.jpg"
     ]
   },
   {
@@ -22455,6 +22866,44 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308218",
+    "kopisId": "PF308218",
+    "title": "앙상블 디아파종 크리스마스 콘서트",
+    "date": "2026-12-24",
+    "time": "19:30",
+    "venue": "세종문화회관",
+    "city": "서울특별시",
+    "performerType": "실내악",
+    "composers": [
+      "바흐",
+      "포레"
+    ],
+    "pieces": [
+      "J. S. Bach: Dolly Suite, Op. 56, Nos. I -4, 6",
+      "G. Fauré: Christmas Carol Suite"
+    ],
+    "price": "R석 50,000원, S석 40,000원",
+    "ticketUrl": "https://www.sejongpac.or.kr/portal/performance/performance/performTicket.do?performIdx=37911&menuNo=200320",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "세종문화회관",
+    "crawlerBlocked": false,
+    "description": "세종문화회관에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308218_261204_135836.png",
+    "hall": "체임버홀",
+    "performers": [
+      "나채원",
+      "윤민규",
+      "송호섭",
+      "김형찬",
+      "주홍진"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308218_202612040158364701.png",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308218_202612040158364330.png"
+    ]
+  },
+  {
     "id": "kopis-PF303490",
     "kopisId": "PF303490",
     "title": "더 크리스마스: 송영훈의 4첼리스트",
@@ -23553,6 +24002,39 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308236",
+    "kopisId": "PF308236",
+    "title": "이시현 피아노 리사이틀",
+    "date": "2026-12-26",
+    "time": "20:00",
+    "venue": "예술의전당 [서울]",
+    "city": "서울특별시",
+    "performerType": "독주회",
+    "composers": [],
+    "pieces": [
+      "Bagatelles, op. 126",
+      "pour le piano, L. 95",
+      "Preludes, op. 28"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017248",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "예술의전당 [서울]",
+    "crawlerBlocked": false,
+    "description": "예술의전당 [서울]에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308236_261204_145229.gif",
+    "hall": "리사이틀홀",
+    "performers": [
+      "이시현",
+      "홍채연"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308236_202612040252294151.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308236_202612040252293960.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF303600",
     "kopisId": "PF303600",
     "title": "MelON 디즈니 + 지브리 오케스트라 콘서트: 크리스마스 판타지 [대전]",
@@ -24060,6 +24542,41 @@ export const INITIAL_REAL_CONCERTS = [
     "description": "성남아트센터에서 펼쳐지는 정통 클래식 무대.",
     "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF307941_261201_143629.gif",
     "hall": null
+  },
+  {
+    "id": "kopis-PF308216",
+    "kopisId": "PF308216",
+    "title": "올댓첼로 앙상블 특별기획: 두 세계, 두 소리: Demian Resonance: Human & AI [대전]",
+    "date": "2026-12-27",
+    "time": "17:00",
+    "venue": "대전시립연정국악원",
+    "city": "대전광역시",
+    "performerType": "실내악",
+    "composers": [
+      "차이콥스키"
+    ],
+    "pieces": [],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017318",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "대전시립연정국악원",
+    "crawlerBlocked": false,
+    "description": "대전시립연정국악원에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308216_261204_135502.gif",
+    "hall": "작은마당",
+    "performers": [
+      "이진주",
+      "권현진",
+      "남정아",
+      "이재아",
+      "이향라",
+      "김병은",
+      "최문석 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308216_202612040155023720.png"
+    ]
   },
   {
     "id": "kopis-PF305666",
@@ -24590,11 +25107,11 @@ export const INITIAL_REAL_CONCERTS = [
     "pieces": [
       "여호와는 나의 목자시니 - 전경숙 작곡",
       "Entreat Me not to Leave You - Dan Forrest",
-      "Entreat Me not to Leave You: Didn’t My Lord Deliver Daniel? - Moses Hogan (Duet 이영서, 서지형)",
+      "비제: Didn’t My Lord Deliver Daniel? - Moses Hogan (Duet 이영서, 서지형)",
       "죄 짐 맡은 우리 구주 - 이은혜 편곡",
       "지금까지 지내온 것 - 임새롬 편곡",
       "하나님의 은혜 - 신상우 작곡 (Vc.김윤영)",
-      "하나님의 은혜: Habanera from Opera \"Carmen\" - Georges Bizet",
+      "비제: Habanera from Opera \"Carmen\" - Georges Bizet",
       "주여 나의 손을 놓지 마소서 - 진선미 작곡",
       "예수 더 알기 원하네 - 신세인 편곡",
       "사랑하기 때문에 - 최지민 편곡",
@@ -25461,6 +25978,45 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308200",
+    "kopisId": "PF308200",
+    "title": "제155회 강릉시립교향악단 정기연주회",
+    "date": "2026-12-31",
+    "time": "19:30",
+    "venue": "강릉아트센터 (구. 강릉문화예술관)",
+    "city": "강원특별자치도",
+    "performerType": "오케스트라",
+    "composers": [
+      "베토벤"
+    ],
+    "pieces": [
+      "EdlL - -i I Op. 125",
+      "Ludwig van Beethoven: Synphony No. 9 in d Minor. Op. 125 \"Choral\""
+    ],
+    "price": "R석 20,000원, S석 10,000원",
+    "ticketUrl": "http://gn.moonhwain.net/rsvc/rsv_pm.html?b_id=gn&p_idx=1468",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "강릉아트센터 (구. 강릉문화예술관)",
+    "crawlerBlocked": false,
+    "description": "강릉아트센터 (구. 강릉문화예술관)에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308200_261204_131410.jpg",
+    "hall": "대공연장",
+    "performers": [
+      "정민",
+      "황수미",
+      "방신제",
+      "국윤종",
+      "김석준 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308200_202612040114107713.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308200_202612040114107362.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308200_202612040114107001.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308200_202612040114106380.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF307091",
     "kopisId": "PF307091",
     "title": "남양성모성지 신년음악회: 이루어질 거예요 [화성]",
@@ -25891,13 +26447,13 @@ export const INITIAL_REAL_CONCERTS = [
       "비제"
     ],
     "pieces": [
-      "Giuseppe Tartini. Violin Sonata in C,' Minor, \"The Deri/ - s Trill\" op. 75",
-      "Camille .Sain1 Sains. I Violin Sonam No. I in D Minor. Op. 75",
-      "L-bEl- Op. 27",
-      "Eugéne YsaSe. Sonata for .Solo iolin ; 3 in I) Minor, Op. 23. \"Ballade\" op. 23",
-      "Ludwig ran Beelhoren. I iolin Sonata Ai). in Minor, Op. - 23 op. 23",
-      "G. Bizet / F. Borne: branz II axman, Carmen Fantasie",
-      "G. Bizet / F. Borne: l. 6. El) 19:30"
+      "비제: Giuseppe Tartini. Violin Sonata in C,' Minor, \"The Deri/ - s Trill\" op. 75",
+      "비제: Camille .Sain1 Sains. I Violin Sonam No. I in D Minor. Op. 75",
+      "비제: L-bEl- Op. 27",
+      "비제: Eugéne YsaSe. Sonata for .Solo iolin ; 3 in I) Minor, Op. 23. \"Ballade\" op. 23",
+      "비제: Ludwig ran Beelhoren. I iolin Sonata Ai). in Minor, Op. - 23 op. 23",
+      "G. Bizet: F. Borne: branz II axman, Carmen Fantasie",
+      "G. Bizet: F. Borne: l. 6. El) 19:30"
     ],
     "price": "R석 120,000원, S석 100,000원, A석 70,000원, C석 35,000원, 시야방해R 96,000원, 시야방해S 80,000원, 시야방해A 56,000원",
     "ticketUrl": "https://www.lotteconcerthall.com/product/performance/261307",
@@ -26512,6 +27068,37 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308205",
+    "kopisId": "PF308205",
+    "title": "꾸러기음악회, 신나는 겨울 [서울]",
+    "date": "2027-01-10",
+    "time": "15:00",
+    "venue": "국립극장",
+    "city": "서울특별시",
+    "performerType": "실내악",
+    "composers": [],
+    "pieces": [],
+    "price": "R석 60,000원, S석 50,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017283",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "국립극장",
+    "crawlerBlocked": false,
+    "description": "국립극장에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308205_261204_133113.gif",
+    "hall": "해오름극장",
+    "performers": [
+      "최신일",
+      "김윤경",
+      "방준경",
+      "김경배",
+      "이지혜 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308205_202612040131135280.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF307671",
     "kopisId": "PF307671",
     "title": "최하람 비올라 독주회",
@@ -26591,6 +27178,42 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF305446_202611040140160800.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308229",
+    "kopisId": "PF308229",
+    "title": "On Stage Concert, CELLO QUARTET",
+    "date": "2027-01-12",
+    "time": "19:30",
+    "venue": "해운대문화회관",
+    "city": "부산광역시",
+    "performerType": "실내악",
+    "composers": [
+      "거슈윈"
+    ],
+    "pieces": [
+      "Polonaise",
+      "G. Gershwin: Rhapsody in Blue"
+    ],
+    "price": "전석 10,000원",
+    "ticketUrl": "https://hud.moonhwain.net:451/rsvc/rsv_pm.html?b_id=hud&p_idx=371",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "해운대문화회관",
+    "crawlerBlocked": false,
+    "description": "해운대문화회관에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308229_261204_143346.jpg",
+    "hall": "해운홀",
+    "performers": [
+      "장주예",
+      "어재경",
+      "강희우",
+      "황민혁"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308229_202612040233463811.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308229_202612040233463220.jpg"
     ]
   },
   {
@@ -26882,6 +27505,35 @@ export const INITIAL_REAL_CONCERTS = [
     ]
   },
   {
+    "id": "kopis-PF308225",
+    "kopisId": "PF308225",
+    "title": "안성맞춤아트홀 신년음악회: 이 무지치 내한공연",
+    "date": "2027-01-15",
+    "time": "19:30",
+    "venue": "안성맞춤아트홀",
+    "city": "경기도",
+    "performerType": "실내악",
+    "composers": [],
+    "pieces": [
+      "I ZYLH op.6 No.l"
+    ],
+    "price": "R석 40,000원, S석 30,000원, A석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017287",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "안성맞춤아트홀",
+    "crawlerBlocked": false,
+    "description": "안성맞춤아트홀에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308225_261204_142003.gif",
+    "hall": "대공연장",
+    "performers": [
+      "김연아 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308225_202612040220038640.jpg"
+    ]
+  },
+  {
     "id": "kopis-PF306869",
     "kopisId": "PF306869",
     "title": "헐리우드 인 블록버스터: 겨울방학 [서울]",
@@ -27051,7 +27703,7 @@ export const INITIAL_REAL_CONCERTS = [
       "드보르작"
     ],
     "pieces": [
-      "Violin Concerto No. 1 in g Minor, Op. 26",
+      "드보르작: Violin Concerto No. 1 in g Minor, Op. 26",
       "A. Dvořák: Symphony No. 9 in e Minor, Op. 95 \"From the New World\"",
       "A. Dvořák: /1. Scherzo: Molto vivace",
       "A. Dvořák: KBS Symphony"
@@ -27071,6 +27723,39 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308159_202612030326357270.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308199",
+    "kopisId": "PF308199",
+    "title": "소프라노 강은총 귀국 독창회",
+    "date": "2027-01-16",
+    "time": "14:00",
+    "venue": "예술의전당 [서울]",
+    "city": "서울특별시",
+    "performerType": "성악/합창",
+    "composers": [
+      "헨델"
+    ],
+    "pieces": [
+      "G. F. Handel: Lyndon Woodside Oratorio-Solo"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017260",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "예술의전당 [서울]",
+    "crawlerBlocked": false,
+    "description": "예술의전당 [서울]에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308199_261204_131241.gif",
+    "hall": "리사이틀홀",
+    "performers": [
+      "강은총",
+      "정호정"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308199_202612040113441020.jpg",
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308199_202612040112412510.jpg"
     ]
   },
   {
@@ -27718,6 +28403,79 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308155_202612030315040210.png"
+    ]
+  },
+  {
+    "id": "kopis-PF308208",
+    "kopisId": "PF308208",
+    "title": "꾸러기음악회, 신나는 겨울 [울산]",
+    "date": "2027-01-23",
+    "time": "14:00",
+    "venue": "울산문화예술회관",
+    "city": "울산광역시",
+    "performerType": "실내악",
+    "composers": [],
+    "pieces": [],
+    "price": "R석 60,000원, S석 50,000원",
+    "ticketUrl": "https://www.ticketlink.co.kr/product/67496",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "울산문화예술회관",
+    "crawlerBlocked": false,
+    "description": "울산문화예술회관에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308208_261204_133540.gif",
+    "hall": "대공연장",
+    "performers": [
+      "최신일",
+      "김윤경",
+      "방준경",
+      "김경배",
+      "김유경 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308208_202612040135401470.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308176",
+    "kopisId": "PF308176",
+    "title": "제38회 문화예술법인 메리 정기연주회, 영웅: 베토벤 3번 & 영화음악 콘서트",
+    "date": "2027-01-23",
+    "time": "19:00",
+    "venue": "성남아트센터",
+    "city": "경기도",
+    "performerType": "실내악",
+    "composers": [
+      "모차르트",
+      "베토벤",
+      "쇼스타코비치"
+    ],
+    "pieces": [
+      "모차르트: FIRST HALF Op. 55",
+      "L. v. Beethoven: Symphony No. 3 in E-flat Major, Op. 55 \"Eroica\"",
+      "Mozart: Flute Concerto No. 1 in G Major, K. 313",
+      "D. Shostakovich: Shostakovich Waltz No. 2"
+    ],
+    "price": "전석 20,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017150",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "성남아트센터",
+    "crawlerBlocked": false,
+    "description": "성남아트센터에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308176_261204_110518.gif",
+    "hall": "콘서트홀",
+    "performers": [
+      "김예은",
+      "유승연",
+      "박채린",
+      "이시원",
+      "이준영",
+      "남윤미",
+      "김현균 등"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308176_202612041105188140.jpg"
     ]
   },
   {
@@ -28973,6 +29731,157 @@ export const INITIAL_REAL_CONCERTS = [
     ],
     "introImages": [
       "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308038_202612020246079450.png"
+    ]
+  },
+  {
+    "id": "kopis-PF308223",
+    "kopisId": "PF308223",
+    "title": "통영국제음악제, 앙투안 타메스티와 친구들",
+    "date": "2027-03-27",
+    "time": "19:00",
+    "venue": "통영국제음악당",
+    "city": "경상남도",
+    "performerType": "실내악",
+    "composers": [
+      "모차르트",
+      "슈베르트",
+      "리스트",
+      "비발디"
+    ],
+    "pieces": [
+      "F. Liszt: S. 125",
+      "Eä: S, Op. 35",
+      "DIVERTIMENTO PER LI REGAZZI - TRIO CATCH",
+      "Olé: 1(1992) Op. 119",
+      "Olé: EbÜÆ, op. 31 No. 3",
+      "F. Liszt: S. 171",
+      "F. Liszt: HQl h2H, M. 69",
+      "Eyexya: cæ, op. 74, B. 148 op. 12 QI",
+      "Eyexya: , op. 37",
+      "Eyexya: #18, op. 63, B. 126",
+      "Eyexya: I-II Op. 20",
+      "W. A. Mozart: 29. MON 7PM I CONCERT HALL K. 425 'elZ'",
+      "F. Schubert: GÜÆ, D. 887",
+      "A. Vivaldi: LIAI RV 608 QI",
+      "JAZZ CONCERT - MARIUS NESET QUARTET",
+      "JAZZ CONCERT: AEFE M. 12 \"Posthume\"",
+      "ABF: 2. FRI 7PM I CONCERT HALL op. 35",
+      "ABF: WAB 109",
+      "ABF: Lil 7HQl h?-H, Op. 13 01",
+      "eglEElh: 3. SAT 3PM I CONCERT HALL Op. 9 No. 3",
+      "eglEElh: cæ, op. 10",
+      "eglEElh: Eb&æ, Op. 47",
+      "eglEElh: M. 41"
+    ],
+    "price": "S석 80,000원, A석 50,000원, B석 30,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017311",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "통영국제음악당",
+    "crawlerBlocked": false,
+    "description": "통영국제음악당에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308223_261204_140952.jpg",
+    "hall": "콘서트홀",
+    "performers": [
+      "앙투안 타메스티",
+      "알렉산드라 프루실",
+      "이지혜"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308223_202612040209523270.jpg"
+    ]
+  },
+  {
+    "id": "kopis-PF308207",
+    "kopisId": "PF308207",
+    "title": "금호영아티스트콘서트, 이미현 바이올린 독주회",
+    "date": "2027-03-27",
+    "time": "19:30",
+    "venue": "금호아트홀 연세",
+    "city": "서울특별시",
+    "performerType": "독주회",
+    "composers": [
+      "브람스"
+    ],
+    "pieces": [
+      "브람스: Suite Italienne for Violin and Piano (after Pulcinella, transcribed with Samuel Dushkin)",
+      "브람스: Sonata for Violin and Piano, JW VII/7",
+      "브람스: BIOI-X-€IZF Op.12",
+      "브람스: Po—me Elégiaque for Violin and Piano, Op.12",
+      "Johannes Brahms: Sonata for Violin and Piano No. 3 in d Minor, Op.108"
+    ],
+    "price": "전석 15,000원",
+    "ticketUrl": "https://www.kumhoarthall.com:448/designer/skin/01/detail.html?p_idx=25872&s_idx=11&vwY=2026&vwM=&se_idx=",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "금호아트홀 연세",
+    "crawlerBlocked": false,
+    "description": "금호아트홀 연세에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308207_261204_133414.gif",
+    "hall": "금호아트홀 연세",
+    "performers": [
+      "이미현",
+      "조강은"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308207_202612040134150410.png"
+    ]
+  },
+  {
+    "id": "kopis-PF308166",
+    "kopisId": "PF308166",
+    "title": "통영국제음악제, 양인모 & 로만 라비노비치",
+    "date": "2027-03-31",
+    "time": "21:30",
+    "venue": "통영국제음악당",
+    "city": "경상남도",
+    "performerType": "실내악",
+    "composers": [
+      "모차르트",
+      "슈베르트",
+      "리스트",
+      "비발디"
+    ],
+    "pieces": [
+      "F. Liszt: S. 125",
+      "Eä: S, Op. 35",
+      "DIVERTIMENTO PER LI REGAZZI - TRIO CATCH",
+      "Olé: 1(1992) Op. 119",
+      "Olé: EbÜÆ, op. 31 No. 3",
+      "F. Liszt: S. 171",
+      "F. Liszt: HQl h2H, M. 69",
+      "Eyexya: cæ, op. 74, B. 148 op. 12 QI",
+      "Eyexya: , op. 37",
+      "Eyexya: #18, op. 63, B. 126",
+      "Eyexya: I-II Op. 20",
+      "W. A. Mozart: 29. MON 7PM I CONCERT HALL K. 425 'elZ'",
+      "F. Schubert: GÜÆ, D. 887",
+      "A. Vivaldi: LIAI RV 608 QI",
+      "JAZZ CONCERT - MARIUS NESET QUARTET",
+      "JAZZ CONCERT: AEFE M. 12 \"Posthume\"",
+      "ABF: 2. FRI 7PM I CONCERT HALL op. 35",
+      "ABF: WAB 109",
+      "ABF: Lil 7HQl h?-H, Op. 13 01",
+      "eglEElh: 3. SAT 3PM I CONCERT HALL Op. 9 No. 3",
+      "eglEElh: cæ, op. 10",
+      "eglEElh: Eb&æ, Op. 47",
+      "eglEElh: M. 41"
+    ],
+    "price": "S석 80,000원, A석 50,000원, B석 30,000원",
+    "ticketUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26017313",
+    "status": "공연예정",
+    "source": "KOPIS 전산망 공식 수집",
+    "sourceHall": "통영국제음악당",
+    "crawlerBlocked": false,
+    "description": "통영국제음악당에서 펼쳐지는 정통 클래식 무대.",
+    "imageUrl": "http://www.kopis.or.kr/upload/pfmPoster/PF_PF308166_261204_101920.jpg",
+    "hall": "콘서트홀",
+    "performers": [
+      "양인모",
+      "로만 라비노비치"
+    ],
+    "introImages": [
+      "http://www.kopis.or.kr/upload/pfmIntroImage/PF_PF308166_202612040525042570.jpg"
     ]
   },
   {
